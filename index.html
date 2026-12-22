@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preload" href="assets/tex/grain.webp" as="image" type="image/webp">
 <link rel="preload" href="assets/tex/concrete.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?v=20261222">
 </head>
 <body>
 
@@ -54,31 +54,31 @@
         <div class="wall wall--front" aria-hidden="true"></div>
 
         <ul class="minis" id="minis" aria-label="상자 속 앱">
-          <li class="mini mini--link" style="--i:0">
+          <li class="mini mini--link" style="--c:0;--r:1">
             <a class="mini__box" href="/hannun/" aria-label="한눈 페이지로">
             <span class="mini__top"><span class="mini__label"><svg viewBox="0 0 76 100" role="img" aria-label="참외 — 출하됨"><ellipse cx="38" cy="50" rx="38" ry="50" fill="#F2C230"/><path d="M38 3 L38 97" stroke="#FBFAF7" stroke-width="7.2" stroke-linecap="round" fill="none"/><path d="M19 10 Q15 50 19 90" stroke="#FBFAF7" stroke-width="7.2" stroke-linecap="round" fill="none"/><path d="M57 10 Q61 50 57 90" stroke="#FBFAF7" stroke-width="7.2" stroke-linecap="round" fill="none"/></svg><b>한눈</b><small>마크다운 뷰어 <i aria-hidden="true">→</i></small></span></span>
             <span class="mini__front"></span><span class="mini__side"></span>
             </a>
           </li>
-          <li class="mini mini--link" style="--i:1">
+          <li class="mini mini--link" style="--c:1;--r:1">
             <a class="mini__box" href="/hantte/" aria-label="한때 페이지로">
             <span class="mini__top"><span class="mini__label"><svg viewBox="0 0 100 100" role="img" aria-label="풋참외 — 시식 중"><rect width="100" height="100" rx="31" fill="#C8DA2E"/><path d="M50 19 L50 81" stroke="#FBFAF7" stroke-width="9.4" stroke-linecap="round" fill="none"/><path d="M31 24 Q26 50 31 76" stroke="#FBFAF7" stroke-width="9.4" stroke-linecap="round" fill="none"/><path d="M69 24 Q74 50 69 76" stroke="#FBFAF7" stroke-width="9.4" stroke-linecap="round" fill="none"/></svg><b>한때</b><small>사진 기록 <i aria-hidden="true">→</i></small></span></span>
             <span class="mini__front"></span><span class="mini__side"></span>
             </a>
           </li>
-          <li class="mini mini--blank mini--link" style="--i:2">
+          <li class="mini mini--link" style="--c:2;--r:1">
             <a class="mini__box" href="/handongan/" aria-label="한동안 페이지로">
-            <span class="mini__top"><span class="mini__label" aria-label="상자 — 준비중"><i></i><b>한동안</b><small>창밖 풍경 <i aria-hidden="true">→</i></small></span></span>
+            <span class="mini__top"><span class="mini__label"><svg viewBox="0 0 100 100" role="img" aria-label="풋참외 — 시식 중"><rect width="100" height="100" rx="31" fill="#C8DA2E"/><path d="M50 19 L50 81" stroke="#FBFAF7" stroke-width="9.4" stroke-linecap="round" fill="none"/><path d="M31 24 Q26 50 31 76" stroke="#FBFAF7" stroke-width="9.4" stroke-linecap="round" fill="none"/><path d="M69 24 Q74 50 69 76" stroke="#FBFAF7" stroke-width="9.4" stroke-linecap="round" fill="none"/></svg><b>한동안</b><small>창밖 풍경 <i aria-hidden="true">→</i></small></span></span>
             <span class="mini__front"></span><span class="mini__side"></span>
             </a>
           </li>
-          <li class="mini mini--blank mini--link" style="--i:3">
+          <li class="mini mini--blank mini--link" style="--c:0.5;--r:0">
             <a class="mini__box" href="/hankki/" aria-label="한끼 페이지로">
             <span class="mini__top"><span class="mini__label" aria-label="상자 — 준비중"><i></i><b>한끼</b><small>음식 기록 <i aria-hidden="true">→</i></small></span></span>
             <span class="mini__front"></span><span class="mini__side"></span>
             </a>
           </li>
-          <li class="mini mini--blank" style="--i:4">
+          <li class="mini mini--blank" style="--c:1.5;--r:0">
             <span class="mini__box">
             <span class="mini__top"><span class="mini__label" aria-label="상자 — 준비중"><i></i><b>사초</b><small>회의 기록</small></span></span>
             <span class="mini__front"></span><span class="mini__side"></span>
@@ -200,7 +200,7 @@
       </div>
       <dl class="sheet__meta">
         <div><dt>No.</dt><dd class="mono">0003</dd></div>
-        <div><dt>작성일</dt><dd class="mono">2026. 12. 21</dd></div>
+        <div><dt>작성일</dt><dd class="mono">2026. 12. 22</dd></div>
       </dl>
     </header>
 
@@ -245,7 +245,13 @@
           <td class="name-cell"><a href="/handongan/">한동안<span class="name-cell__en">Handongan</span></a></td>
           <td>창밖 풍경</td>
           <td>Mac</td>
-          <td class="state"><span class="pen">상자 짜둠</span></td>
+          <td class="state">
+            <button class="state__btn" type="button" data-notes="https://putchamoe.com/handongan-releases/notes/ko/index.html" data-app="한동안" aria-haspopup="dialog" aria-label="시식 중 — 한동안 릴리즈 노트 보기">
+            <span class="stamp stamp--blue" aria-hidden="true">
+              <b>시식 중</b><small>v0.1.0</small>
+            </span>
+            </button>
+          </td>
         </tr>
         <tr class="row">
           <td class="mono">04</td>
@@ -412,7 +418,7 @@
       </article>
       </li>
       <li class="file__item">
-        <p class="file__cap"><b class="mono">No. 0002</b><span>2026. 10. 27 – 2026. 12. 21</span><span>한눈 출하 · 한때 시식 중 · 한동안 · 한끼 상자 짜둠</span></p>
+        <p class="file__cap"><b class="mono">No. 0002</b><span>2026. 10. 27 – 2026. 12. 22</span><span>한눈 출하 · 한때 시식 중 · 한동안 · 한끼 상자 짜둠</span></p>
     <article class="sheet sheet--past" aria-label="출하 전표 No. 0002">
       <header class="sheet__head">
         <div>
