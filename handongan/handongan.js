@@ -517,4 +517,13 @@
   idle(more);
   setInterval(drawPane, 500); drawPane();
   if (!still) requestAnimationFrame(loop); else tickClock();
+
+  // 받기: 릴리즈 때 올라가는 download.json 으로 버튼을 그 판의 dmg 로. 못 읽으면 GitHub 릴리즈 페이지
+  fetch('/handongan-releases/download.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(({ version, dmg }) => {
+      if (dmg) document.querySelectorAll('a[data-dl]').forEach(a => { a.href = dmg; });
+      if (version) document.querySelectorAll('[data-ver]').forEach(el => { el.textContent = el.dataset.ver.replace('{v}', version); });
+    })
+    .catch(() => {});
 })();
