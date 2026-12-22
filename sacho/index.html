@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사초 — 회의를 받아 적는 사관</title>
+<meta name="description" content="회의를 받아 적고, 근거가 달린 회의록을 만드는 Mac 앱이에요. 필요하면 그 자리에서 번역도 해요. 지금 오픈 베타.">
+<meta name="theme-color" content="#4F7281">
+<meta property="og:title" content="사초 — 회의를 받아 적는 사관">
+<meta property="og:description" content="회의를 받아 적고, 근거가 달린 회의록을 만들어요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='2' width='28' height='28' rx='7'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='32' height='32' fill='%23D9E4E3'/%3E%3Cpath d='M0 15c5-4 9-3 14 0s11 2 18-3v20H0z' fill='%238FA9B3'/%3E%3Cpath d='M0 20c6-3 10-1 15 1s10 0 17-3v14H0z' fill='%23557686'/%3E%3Cpath d='M0 25c4-1 7-1 10 0l1.5-3 1.5 5 1.5-7 1.5 8 1.5-6 1.5 4 1.5-2c4-1 8-1 12 0v8H0z' fill='%23263E4B'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="sacho.css?v=20261222">
+</head>
+<body>
+
+<div class="scene" aria-hidden="true"><canvas id="scene"></canvas></div>
+
+<header class="bar">
+  <a class="bar__brand" href="#top">사초</a>
+  <nav class="bar__nav" aria-label="바로 가기">
+    <a href="#live">회의 중</a>
+    <a href="#translate">실시간 번역</a>
+    <a href="#notes">회의록</a>
+    <a href="#themes">테마</a>
+    <a href="#local">내 Mac 안에서</a>
+    <a href="#get">받기</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- 첫 화면: 새벽 능선 ─────────────────────────────────────── -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero__name">사초 · 史草 · Sacho</p>
+      <h1>말은 흘러가도<br>적은 건 남아요.</h1>
+    </div>
+    <div class="wrap hero__foot">
+      <p class="hero__lede">사초는 회의를 받아 적는 사관이에요. 오간 말을 그 자리에서 글로 옮기고, 끝나면 근거가 달린 회의록을 만들어요. 필요하면 번역도 바로 해요.</p>
+      <div class="cta">
+        <a class="pill" href="https://github.com/putchamoe/sacho-releases/releases/latest/download/Sacho.dmg">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M13.6 10.6c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6c-1.1 0-2.2.7-2.8 1.7-1.2 2.1-.3 5.1.9 6.8.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5 1.5-.8 2-1.7c.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-2.9ZM12 5.6c.5-.6.8-1.4.7-2.2-.7 0-1.5.5-2 1.1-.4.5-.8 1.3-.7 2.1.8 0 1.5-.4 2-1Z"/></svg>
+          Mac 앱 받기 <small>오픈 베타</small>
+        </a>
+        <span class="cta__meta">Apple Silicon Mac · macOS 14 이상</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 회의 중 ─────────────────────────────────────── -->
+  <section class="sec" id="live">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">회의 중</p>
+        <h2>말이 나오는 자리에서<br>글줄이 돼요.</h2>
+        <p>Mac에서 나는 소리와 마이크를 함께 받아 적어요. Zoom이든 Teams든 Meet이든 브라우저든, 소리가 나는 앱이면 돼요. 마주 앉은 회의는 마이크로 받고요.</p>
+      </div>
+
+      <figure class="glass app" aria-label="회의 중 화면 예시">
+        <aside class="app__side">
+          <b>회의</b>
+          <ul>
+            <li class="is-on">샘플 일정<small>지금</small></li>
+            <li>주간 회의<small>어제</small></li>
+            <li>견적 검토<small>지난주</small></li>
+          </ul>
+        </aside>
+        <div class="app__main">
+          <div class="app__top"><span class="rec"><i></i>받아 적는 중</span><span class="ghost">일시정지</span><span class="pill pill--s">종료</span></div>
+          <ol class="lines" id="lines" aria-live="off"></ol>
+          <div class="cap" aria-hidden="true"><p class="cap__say" id="cap">&nbsp;</p><p class="cap__tr" id="capTr"></p></div>
+        </div>
+        <aside class="app__right">
+          <div class="tabs tabs--s" role="tablist">
+            <button role="tab" aria-selected="true" data-pane="sm" class="is-on">요약 · 메모</button>
+            <button role="tab" aria-selected="false" data-pane="pp">참석자</button>
+          </div>
+          <div class="pane" id="sm">
+            <div class="pane__half"><b>실시간 요약</b><ul class="sum" id="sum"></ul></div>
+            <div class="pane__half"><b>메모</b><p class="memo">견적서는 회의 뒤에 따로 보내기</p></div>
+          </div>
+          <div class="pane" id="pp" hidden>
+            <ul class="people">
+              <li><i>1</i><span>화자 1<small>2번 말함</small></span><button type="button" aria-label="화자 1 들어보기">▶</button></li>
+              <li><i>2</i><span>화자 2<small>3번 말함</small></span><button type="button" aria-label="화자 2 들어보기">▶</button></li>
+              <li><i>3</i><span>화자 3<small>1번 말함</small></span><button type="button" aria-label="화자 3 들어보기">▶</button></li>
+            </ul>
+            <p class="people__note">들어 보고 이름을 붙이거나, 같은 사람이면 합쳐요.</p>
+          </div>
+        </aside>
+      </figure>
+
+      <div class="facts">
+        <div class="tile"><b>누가 말했는지도</b><p>목소리로 말한 사람을 나눠 적어요. 참석자 탭에서 화자마다 목소리를 들어 보고 이름을 붙이거나 합칠 수 있어요. 같은 사람이 이어 말하면 한 카드로 묶어요. 아직 완벽하게 가려내지는 못해요.</p></div>
+        <div class="tile"><b>요약은 늘 옆에</b><p>지금까지의 이야기를 간추린 요약이 회의 내내 옆에 떠 있어요. 늦게 들어와도 흐름을 잡을 수 있어요. 메모는 그 아래 칸에 바로 써요.</p></div>
+        <div class="tile"><b>스피커로 들어도 깔끔하게</b><p>스피커에서 나온 소리가 마이크로 다시 들어가 두 번 적히지 않게 메아리를 지워요. 처음부터 켜져 있어요.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 실시간 번역 ─────────────────────────────────────── -->
+  <section class="sec" id="translate">
+    <div class="wrap split">
+      <div class="head">
+        <p class="kicker">실시간 번역</p>
+        <h2>다른 말은<br>바로 아래에.</h2>
+        <p>번역을 켜면 받아 적은 글줄 아래에 옮긴 말이 함께 나와요. 한국어, 中文, English, 日本語 네 가지를 오가요. 회의실 TV에 크게 띄우는 자막 창도 있어요.</p>
+        <p class="note">번역은 꺼 둘 수 있어요. 끄면 회의록만 만들어요.</p>
+      </div>
+
+      <figure class="tv" id="tv" data-lang="zh" aria-label="TV 자막 예시">
+        <div class="glass tv__screen">
+          <span class="tv__tag">TV 자막 · 예시</span>
+          <p class="tv__src">샘플은 다음 주 수요일까지 보내 드릴게요.</p>
+          <p class="tv__tr" lang="zh-Hans" data-l="zh">样品下周三之前寄给您。</p>
+          <p class="tv__tr" lang="en" data-l="en">We’ll send the samples by next Wednesday.</p>
+          <p class="tv__tr" lang="ja" data-l="ja">サンプルは来週の水曜日までにお送りします。</p>
+        </div>
+        <div class="seg" role="group" aria-label="번역 언어 고르기">
+          <button data-lang="zh" class="is-on" aria-pressed="true">中文</button>
+          <button data-lang="en" aria-pressed="false">English</button>
+          <button data-lang="ja" aria-pressed="false">日本語</button>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 회의록 · 근거 ─────────────────────────────────────── -->
+  <section class="sec" id="notes">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">회의록 · 근거</p>
+        <h2>회의록 줄마다<br>그 말이 나온 시각.</h2>
+        <p>회의가 끝나면 회의록 초안을 써 줘요. 마음대로 고칠 수 있는 문서예요. 줄 옆의 시각을 누르면 그 말을 받아 적은 자리로 가요. 줄에 마우스를 올리면 화자 동그라미가 ▶로 바뀌고, 누르면 그 줄부터 녹음을 다시 들어요. 위의 막대에서는 회의가 어떻게 흘렀는지 한눈에 봐요.</p>
+      </div>
+
+      <figure class="glass doc" aria-label="회의록 화면 예시">
+        <div class="doc__main">
+          <div class="tabs"><span class="is-on">회의록</span><span>전사</span></div>
+          <h3>샘플 일정 회의</h3>
+          <div class="flow" aria-hidden="true">
+            <span style="--w:22;--o:.9"></span><span style="--w:14;--o:.55"></span><span style="--w:9;--o:.9"></span><span style="--w:18;--o:.3"></span><span style="--w:12;--o:.55"></span><span style="--w:25;--o:.3"></span>
+            <i class="flow__at" id="flowAt"></i>
+          </div>
+          <h4>정한 것</h4>
+          <p>샘플은 다음 주 수요일까지 보낸다. <button class="chip" data-src="r1" data-at="18">14:02</button></p>
+          <p>의견은 받고 사흘 안에 준다. <button class="chip" data-src="r2" data-at="40">14:04</button></p>
+          <h4>다음 회의</h4>
+          <p>견적은 금요일 오후 두 시에 다시 본다. <button class="chip" data-src="r4" data-at="76">14:08</button></p>
+        </div>
+        <aside class="doc__proof">
+          <b>근거</b>
+          <div class="search">전사에서 찾기</div>
+          <ol id="rows">
+            <li id="r1"><time>14:02</time><button type="button" class="who" aria-label="14:02부터 듣기"><b>1</b><s aria-hidden="true">▶</s></button><span>샘플은 다음 주 수요일까지 보내 드릴게요.</span></li>
+            <li id="r2"><time>14:04</time><button type="button" class="who" aria-label="14:04부터 듣기"><b>2</b><s aria-hidden="true">▶</s></button><span>네, 받으면 사흘 안에 의견 드릴게요.</span></li>
+            <li id="r3"><time>14:07</time><button type="button" class="who" aria-label="14:07부터 듣기"><b>3</b><s aria-hidden="true">▶</s></button><span>그럼 견적은 금요일에 다시 볼까요?</span></li>
+            <li id="r4"><time>14:08</time><button type="button" class="who" aria-label="14:08부터 듣기"><b>2</b><s aria-hidden="true">▶</s></button><span>좋아요, 금요일 오후 두 시요.</span></li>
+          </ol>
+        </aside>
+      </figure>
+      <p class="hint">회의록의 시각을 눌러 보세요.</p>
+    </div>
+  </section>
+
+  <!-- 테마 ─────────────────────────────────────── -->
+  <section class="sec" id="themes">
+    <div class="wrap split">
+      <div class="head">
+        <p class="kicker">테마</p>
+        <h2>회의실 창밖을<br>골라 두세요.</h2>
+        <p>사초 뒤에 깔리는 풍경은 세 가지예요. 테마를 바꾸면 Dock의 아이콘도 같은 풍경으로 바뀌어요.</p>
+      </div>
+      <div class="themes">
+        <div class="seg seg--themes" role="group" aria-label="테마 고르기">
+          <button data-theme="ridge" class="is-on" aria-pressed="true">능선</button>
+          <button data-theme="lake" aria-pressed="false">동틀녘 호수</button>
+          <button data-theme="savanna" aria-pressed="false">사바나 석양</button>
+        </div>
+        <p class="themes__note" id="themeNote">청회색 새벽 능선. 처음 열면 이 풍경이에요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 내 Mac 안에서 ─────────────────────────────────────── -->
+  <section class="sec" id="local">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">내 Mac 안에서</p>
+        <h2>회의에서 오간 말은<br>내 Mac에 남아요.</h2>
+      </div>
+      <div class="facts facts--big">
+        <div class="glass card"><b>기본은 전부 Mac 안에서</b><p>받아 적기도, 번역도, 회의록도 Mac 안의 모델로 해요. 이렇게 쓸 때는 모델을 처음 받을 때 말고는 인터넷이 없어도 돼요.</p></div>
+        <div class="glass card"><b>기록은 내 문서 폴더에</b><p>녹음과 받아 적은 글, 회의록은 회의마다 폴더 하나로 내 문서 폴더에 저장돼요. 사초가 따로 서버에 올리지 않아요. 문서 폴더를 iCloud로 쓰면 내 다른 Mac에서도 열려요. 회의 하나를 .sacho 파일로 내보내 건넬 수도 있어요.</p></div>
+        <div class="glass card"><b>내 키를 넣어 쓸 때는</b><p>Claude나 OpenAI 키를 넣고 고르면, 번역과 요약, 회의록을 그쪽에 맡겨요. 이때는 받아 적은 글이 그 회사로 가요. 소리는 가지 않아요.</p></div>
+      </div>
+
+      <div class="glass spec" id="spec">
+        <table>
+          <caption>권장 사양</caption>
+          <thead><tr><td></td><th scope="col">내 키로 쓸 때<small>번역 · 요약 · 회의록을 Claude나 OpenAI에</small></th><th scope="col">전부 Mac 안에서<small>번역 · 회의록까지 Mac 안의 모델로</small></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mac</th><td colspan="2">Apple Silicon(M1 이상) · macOS 14 이상</td></tr>
+            <tr><th scope="row">메모리</th><td>8GB 이상</td><td>16GB 이상</td></tr>
+            <tr><th scope="row">모델 크기</th><td>1.6GB쯤</td><td>6.3GB쯤</td></tr>
+            <tr><th scope="row">회의 녹음</th><td colspan="2">1시간에 280MB쯤</td></tr>
+            <tr><th scope="row">인터넷</th><td>모델을 처음 받을 때, 그리고 번역 · 요약 · 회의록을 맡길 때</td><td>모델을 처음 받을 때만</td></tr>
+          </tbody>
+        </table>
+        <p>어느 쪽이든 말을 글로 받아 적는 일은 늘 Mac 안에서 해요. 필요한 건 앱에 다 들어 있어서 따로 깔 것은 없어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 이름 ─────────────────────────────────────── -->
+  <section class="sec" id="name">
+    <div class="wrap name">
+      <p class="name__han" aria-hidden="true">史草</p>
+      <div class="head">
+        <p class="kicker">이름</p>
+        <h2>사초라는 이름</h2>
+        <p>사초(史草)는 조선의 사관이 그날그날 보고 들은 것을 받아 적은 첫 기록이에요. 실록은 이 사초를 바탕으로 만들었어요. 임금도 마음대로 들여다볼 수 없었고요.</p>
+        <p>회의 자리에도 그런 사람이 하나 있으면 좋겠다 싶어 만들었어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--get" id="get">
+    <div class="wrap">
+      <div class="get">
+        <div class="head">
+          <p class="kicker">오픈 베타</p>
+          <h2>지금 받아서<br>써 볼 수 있어요.</h2>
+          <p>베타라서 아직 바뀌는 곳이 많아요. 새 버전이 나오면 앱이 알려 줘요. 바뀐 점을 보고 업데이트할지 건너뛸지 고르면 돼요. 녹음 중에는 설치하지 않아요.</p>
+          <a class="pill" href="https://github.com/putchamoe/sacho-releases/releases/latest/download/Sacho.dmg">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M13.6 10.6c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6c-1.1 0-2.2.7-2.8 1.7-1.2 2.1-.3 5.1.9 6.8.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5 1.5-.8 2-1.7c.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-2.9ZM12 5.6c.5-.6.8-1.4.7-2.2-.7 0-1.5.5-2 1.1-.4.5-.8 1.3-.7 2.1.8 0 1.5-.4 2-1Z"/></svg>
+            dmg 받기 <small>최신 버전</small>
+          </a>
+        </div>
+        <ol class="glass steps">
+          <li><b>응용 프로그램 폴더로</b><p>받은 dmg를 열고 사초를 「응용 프로그램」 폴더로 끌어다 놓아요.</p></li>
+          <li><b>권한 허용</b><p>처음 열 때 마이크와 화면 녹음 권한을 허용해 주세요. 회의 앱 소리를 받아 적는 데 필요해요.</p></li>
+          <li><b>모델 받기</b><p>첫 화면 안내를 따라 받아 적기 모델(1.6GB쯤)을 받아요. 내 키로 쓸지, 전부 Mac 안에서 할지도 여기서 골라요.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 릴리즈 노트: 버전별 기록, 최신이 위 ─────────────────────── -->
+  <section class="sec sec--rel" id="releases">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">릴리즈 노트</p>
+        <h2>버전마다 적어 둬요.</h2>
+      </div>
+      <ol class="rel">
+        <li class="glass rel__item">
+          <header class="rel__head">
+            <b class="rel__v">0.1.0</b>
+            <span>오픈 베타</span>
+            <time datetime="2026-12-22">2026. 12. 22</time>
+          </header>
+          <p class="rel__lede">회의를 받아 적고 회의록까지 만들어 주는 Mac 앱의 첫 공개 버전임.</p>
+          <ul class="rel__ul">
+            <li>회의 앱 소리와 내 목소리를 실시간으로 받아 적음</li>
+            <li>스피커로 들은 상대방 목소리가 마이크로 다시 들어가도 걸러 냄</li>
+            <li>회의 중 오른쪽에 요약이 계속 갱신되고, 그 아래에 메모 가능</li>
+            <li>말한 사람을 나눠 보여 주고, 목소리를 들어 보며 이름 붙이기 가능</li>
+            <li>회의가 끝나면 회의록 작성. 회의록의 시각을 누르면 그 대목을 바로 들을 수 있음</li>
+            <li>기본은 Mac 안에서 처리. 원하면 내 Claude · OpenAI 키 사용 가능</li>
+            <li>새 버전이 나오면 바뀐 점을 보고 업데이트 여부 선택 가능</li>
+          </ul>
+          <h3>알려진 문제</h3>
+          <ul class="rel__ul">
+            <li>녹음 중에 이어폰 등 입력 장치를 바꾸면 마이크 녹음이 끊김. 장치는 녹음 시작 전에 정하기</li>
+            <li>화면은 한국어만 지원</li>
+          </ul>
+        </li>
+      </ol>
+      <p class="rel__past"><a href="https://github.com/putchamoe/sacho-releases/releases">지난 버전</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <dl class="glass foot__box">
+      <div class="t">사초</div>
+      <dt>지원 기기</dt><dd>Apple Silicon Mac <small>macOS 14 이상</small></dd>
+      <dt>받는 곳</dt><dd><a href="https://github.com/putchamoe/sacho-releases">GitHub 릴리즈</a> <small>0.1.0 오픈 베타</small></dd>
+      <dt>릴리즈 노트</dt><dd><a href="#releases">버전별 기록</a> <small>최신 0.1.0</small></dd>
+      <dt>언어</dt><dd>한국어 <small>회의 언어는 한국어 · 中文 · English · 日本語</small></dd>
+      <dt>만든 곳</dt><dd><a class="maker" href="/"><img src="/assets/brand/mark.svg" alt="" width="16" height="16">풋참외</a></dd>
+      <dt>글꼴</dt><dd>Pretendard · Noto Serif KR (SIL OFL)</dd>
+      <dt>이 페이지</dt><dd>광고, 쿠키, 분석 도구 없음 · 화면과 회의 내용은 모두 지어낸 예시예요</dd>
+    </dl>
+  </div>
+</footer>
+
+<script src="sacho.js?v=20261222" defer></script>
+</body>
+</html>
