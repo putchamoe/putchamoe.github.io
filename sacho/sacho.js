@@ -190,4 +190,14 @@
   };
   chips.forEach(c => c.addEventListener('click', () => pick(c)));
   pick(chips[0]);
+
+  // ── 받기: 릴리즈 때 올라가는 download.json 으로 버튼을 최신 dmg 로 ─────
+  // 못 읽으면 버튼은 GitHub 릴리즈 페이지로 간다
+  fetch('/sacho-releases/download.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(({ version, dmg }) => {
+      if (dmg) document.querySelectorAll('a[data-dl]').forEach(a => { a.href = dmg; });
+      if (version) document.querySelectorAll('[data-ver]').forEach(el => { el.textContent = el.dataset.ver.replace('{v}', version); });
+    })
+    .catch(() => {});
 })();
