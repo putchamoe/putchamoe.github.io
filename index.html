@@ -246,9 +246,9 @@
           <td>창밖 풍경</td>
           <td>Mac</td>
           <td class="state">
-            <button class="state__btn" type="button" data-notes="https://putchamoe.com/handongan-releases/notes/ko/index.html" data-app="한동안" aria-haspopup="dialog" aria-label="시식 중 — 한동안 릴리즈 노트 보기">
+            <button class="state__btn" type="button" data-notes="https://putchamoe.com/handongan-releases/notes/ko/index.html" data-app="한동안" aria-haspopup="dialog" aria-label="시식 중, 오픈 베타 — 한동안 릴리즈 노트 보기">
             <span class="stamp stamp--blue" aria-hidden="true">
-              <b>시식 중</b><small>v0.1.1</small>
+              <b>시식 중</b><small>Open beta</small><small data-rel="handongan">v0.1.1</small>
             </span>
             </button>
           </td>
@@ -266,9 +266,9 @@
           <td>회의 기록</td>
           <td>Mac</td>
           <td class="state">
-            <button class="state__btn" type="button" data-notes="https://putchamoe.com/sacho-releases/notes/ko/index.html" data-app="사초" aria-haspopup="dialog" aria-label="시식 중 — 사초 릴리즈 노트 보기">
+            <button class="state__btn" type="button" data-notes="https://putchamoe.com/sacho-releases/notes/ko/index.html" data-app="사초" aria-haspopup="dialog" aria-label="시식 중, 오픈 베타 — 사초 릴리즈 노트 보기">
             <span class="stamp stamp--blue" aria-hidden="true">
-              <b>시식 중</b><small>Open beta</small>
+              <b>시식 중</b><small>Open beta</small><small data-rel="sacho">v0.1.1</small>
             </span>
             </button>
           </td>
@@ -736,6 +736,15 @@
   dlg.querySelector('[data-r="x"]').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   // 바깥(어두운 곳)을 누르면 닫힘
 })();
+</script>
+<script>
+  // 시식 중 도장의 버전 — 앱 릴리즈 때 올라가는 download.json 을 읽어 맞춘다 (못 읽으면 적힌 그대로)
+  document.querySelectorAll('[data-rel]').forEach(function (el) {
+    fetch('/' + el.getAttribute('data-rel') + '-releases/download.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) { if (d.version) el.textContent = 'v' + d.version; })
+      .catch(function () {});
+  });
 </script>
 </body>
 </html>
