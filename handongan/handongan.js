@@ -17,7 +17,9 @@
     p.frame = () => p.video.readyState >= 2 ? p.video : p.poster.naturalWidth ? p.poster : null;
     return p;
   };
-  const PLACE = { meadow: place('view/view.mp4', 'view/view.jpg'), falls: place('view/falls.mp4', 'view/falls.jpg'), fog: place('view/fog.mp4', 'view/fog.jpg'), lake: place('view/lake.mp4', 'view/lake.jpg') };
+  // 화면 가득 까는 건 풀밭뿐이라, 큰 화면에는 4K 원본에서 뽑은 1440p 를 튼다. 나머지는 창 안에서만 보인다
+  const fine = Math.max(innerWidth, innerHeight) * devicePixelRatio > 2000 && document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L150.90"') ? '-l' : '';
+  const PLACE = { meadow: place(`view/view${fine}.mp4`, `view/view${fine}.jpg`), falls: place('view/falls.mp4', 'view/falls.jpg'), fog: place('view/fog.mp4', 'view/fog.jpg'), lake: place('view/lake.mp4', 'view/lake.jpg') };
   // here 에서 there 로 스며들며 옮겨 간다. 고른 곳(chosen)이 있으면 스크롤보다 먼저다
   let here = 'meadow', there = null, cross = 0, chosen = null;
   const wake = () => { PLACE[here].play(); if (there) PLACE[there].play(); };
@@ -113,18 +115,22 @@
   const put = (k, src) => { gl.activeTexture(gl.TEXTURE0 + tex[k][0]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); };
 
   const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-  const soft = mk(40, 24), sg = soft.getContext('2d', { willReadFrequently: true });
+  const soft = mk(40, 24), sg = soft.getContext('2d');
   const hand = mk(2, 2), hg = hand.getContext('2d');       // R: 닦은 자리, G: 보는 사람의 입김
   const mine = mk(2, 2), mg = mine.getContext('2d');
   const rub = mk(2, 2), bg = rub.getContext('2d'); let rubbed = 0;
   const GW = 112, GH = 72, now_ = new Float32Array(GW * GH), want = new Float32Array(GW * GH), bytes = new Uint8Array(GW * GH);
-  let vw = 0, vh = 0;
+  let vw = 0, vh = 0, crisp = 2;
   function size() {
     vw = canvas.clientWidth; vh = canvas.clientHeight;
-    const s = Math.min(1.25, devicePixelRatio || 1);
-    canvas.width = Math.round(vw * s); canvas.height = Math.round(vh * s);
+    grain();
     hand.width = mine.width = rub.width = Math.ceil(vw / 2); hand.height = mine.height = rub.height = Math.ceil(vh / 2);
-    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  // 창으로 줄어 있을 땐 화면에 보이는 크기만큼만, 비 오는 유리는 무거우니 조금 성기게 그린다
+  function grain() {
+    const s = Math.min(crisp, devicePixelRatio || 1) * (shrunk === 1 ? innerWidth <= 760 ? .88 : .55 : mood[3] > .4 ? .65 : 1), w = Math.round(vw * s), h = Math.round(vh * s);
+    if (canvas.width === w && canvas.height === h) return;
+    canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h);
   }
 
   const breaths = $$('[data-breath]'), wipes = $$('[data-wipe]').map(el => ({ el, p: 0 }));
@@ -143,13 +149,14 @@
   const moods = $$('[data-mood]');
   let mood = MOOD.noon.slice(), scenic = 'noon';
   function sky(dt) {
-    const mid = innerHeight / 2, at = moods.map(el => { const r = el.getBoundingClientRect(); return [r.top + r.height / 2, el.dataset.mood]; });
-    let a = at[0], b = at[at.length - 1];
-    for (const m of at) { if (m[0] <= mid) a = m; else { b = m; break; } }
-    if (a[0] > mid) b = a;
-    const span = b[0] - a[0], t = span > 0 ? soften(clamp((mid - a[0]) / span, 0, 1)) : 0, q = still ? 1 : 1 - Math.exp(-dt * 5);
-    mood = mood.map((v, i) => v + (MOOD[a[1]][i] + (MOOD[b[1]][i] - MOOD[a[1]][i]) * t - v) * q);
-    const near = t < .5 ? a[1] : b[1];
+    // 화면보다 긴 구간은 안에 있는 동안 빛이 그대로고, 구간 사이에서만 섞인다
+    const mid = innerHeight / 2, at = moods.map(el => { const r = el.getBoundingClientRect(), c = r.top + r.height / 2; return [Math.min(c, r.top + mid), Math.max(c, r.bottom - mid), el.dataset.mood]; });
+    let a = at[0], b = at[0];
+    for (const m of at) { if (m[0] <= mid) a = b = m; else { if (a[1] < mid) b = m; break; } }
+    const span = b[0] - a[1], q = still ? 1 : 1 - Math.exp(-dt * 5);
+    const t = a === b || span <= 0 ? 0 : soften(clamp((mid - a[1]) / span, 0, 1));
+    mood = mood.map((v, i) => v + (MOOD[a[2]][i] + (MOOD[b[2]][i] - MOOD[a[2]][i]) * t - v) * q);
+    const near = t < .5 ? a[2] : b[2];
     if (near !== scenic) { scenic = near; document.dispatchEvent(new CustomEvent('scenic', { detail: near })); }
   }
 
@@ -173,21 +180,20 @@
   // 값이 바뀔 때만 스타일을 건드린다 — 매번 쓰면 스크롤이 무거워진다
   const wrote = {};
   const vary = (el, k, v) => { if (wrote[k] !== v) { wrote[k] = v; el.style.setProperty(k, v); } };
-  const lines = $$('.mac__say > *'), homes = $$('[data-home]');
+  const lines = $$('.mac__say > *');
   let shrunk = 0, now = 0;
   // 책상 장면에서는 스크롤이, 그 밖에서는 고른 곳이 정한다
   function whither() {
     const m = mac.getBoundingClientRect();
     if (m.top > -innerHeight * .1) return 'meadow';
-    if (m.bottom > innerHeight * 1.02) return now < .43 ? 'meadow' : now < .57 ? 'falls' : now < .71 ? 'fog' : 'lake';
-    if (chosen) return chosen;
-    return homes[0].getBoundingClientRect().top < innerHeight * .75 ? 'meadow' : 'lake';
+    if (m.bottom > innerHeight * 1.02) return now < .355 ? 'meadow' : now < .475 ? 'falls' : now < .595 ? 'fog' : now < .73 ? 'lake' : chosen === 'own' ? 'own' : now < .905 ? chosen || 'lake' : 'meadow';
+    return chosen === 'own' ? 'own' : 'meadow';
   }
   function shrink() {
     const r = mac.getBoundingClientRect(), run = r.height - innerHeight, q = clamp(-r.top / run, 0, 1);
-    const e = r.top > 0 ? 0 : soften(clamp(q / .12, 0, 1)) * (1 - soften(clamp((q - .9) / .1, 0, 1)));
+    const e = r.top > 0 ? 0 : soften(clamp(q / .1, 0, 1)) * (1 - soften(clamp((q - .94) / .06, 0, 1)));
     // 주변이 어두워지면 창이 한 걸음 다가온다
-    const near = soften(clamp((q - .28) / .16, 0, 1)), slim = innerWidth <= 760, k = slim ? .88 : .42 + near * .1, s = 1 - e * (1 - k);
+    const near = soften(clamp((q - .23) / .14, 0, 1)), slim = innerWidth <= 760, k = slim ? .88 : .42 + near * .1, s = 1 - e * (1 - k);
     const x = e * innerWidth * (slim ? .06 : .95 - k), y = e * innerHeight * (slim ? .105 : .17 - near * .03);
     // 세로 화면에서는 아래를 접어 가로로 넓은 창을 만든다
     if (slim) scene.style.clipPath = e ? `inset(0 0 ${e * 57}% 0 round ${18 * Math.min(1, e * 4)}px)` : '';
@@ -196,10 +202,11 @@
       scene.style.borderRadius = e ? `${16 / s * Math.min(1, e * 4)}px` : '';
       scene.classList.toggle('small', e > 0);
       now = q;
-      const dim = soften(clamp((q - .28) / .08, 0, 1)) * (1 - soften(clamp((q - .88) / .08, 0, 1)));
+      const dim = soften(clamp((q - .23) / .07, 0, 1)) * (1 - soften(clamp((q - .92) / .06, 0, 1)));
       vary(mac, '--in', soften(clamp((e - .55) / .45, 0, 1)).toFixed(2));
       vary(document.body, '--dim', dim.toFixed(2));
-      lines.forEach((l, i) => { const from = +l.dataset.at, to = lines[i + 1] ? +lines[i + 1].dataset.at : .87; l.classList.toggle('now', q >= from && q < to); l.classList.toggle('past', q >= to); });
+      mac.classList.toggle('choosing', q >= .73);
+      lines.forEach((l, i) => { const from = +l.dataset.at, to = lines[i + 1] ? +lines[i + 1].dataset.at : .915; l.classList.toggle('now', q >= from && q < to); l.classList.toggle('past', q >= to); });
     }
     shrunk = e;
   }
@@ -308,31 +315,47 @@
   }
 
   const AIM = { meadow: .42, falls: .3, fog: .2, lake: .82 };   // 세로 화면에서 어디를 볼지
-  let before = 0, softAt = -1e9, posted = null;
+  let before = 0, softAt = -1e9, softKey = '', posted = null, postedAt = 0, nextUp = null, nextAt = 0;
+  // 뿌연 배경과 창 불빛의 색은 장소마다 정지 사진에서 한 번만 줄여 둔다. 영상을 매번 되읽으면 크기만큼 버벅인다
+  const small = p => {
+    if (!p.small) {
+      p.small = mk(soft.width, soft.height);
+      const c = p.small.getContext('2d', { willReadFrequently: true });
+      c.drawImage(p.poster.naturalWidth ? p.poster : p.frame(), 0, 0, soft.width, soft.height);
+      const d = c.getImageData(0, 0, soft.width, soft.height).data;
+      p.hue = [0, 0, 0];
+      for (let i = 0; i < d.length; i += 4) for (let j = 0; j < 3; j++) p.hue[j] += d[i + j] / d.length * 4;
+    }
+    return p.small;
+  };
   function draw(t) {
     const dt = clamp((t - before) / 1000, 0, .1); before = t;
     travel(whither(), dt);
     const src = PLACE[here].frame(), to = there && PLACE[there].frame();
     if (!src) return;
     const wide = m => m.videoWidth || m.naturalWidth, tall = m => m.videoHeight || m.naturalHeight;
-    if (src !== posted || src.videoWidth) { put('view', src); posted = src; }
-    if (to) put('next', to);
-    if (t - softAt > (to ? 60 : 240)) {
-      softAt = t; sg.globalAlpha = 1; sg.drawImage(src, 0, 0, soft.width, soft.height);
-      if (to) { sg.globalAlpha = cross; sg.drawImage(to, 0, 0, soft.width, soft.height); }
+    // 새 장면이 왔을 때만 올린다
+    const at = src.videoWidth ? src.currentTime : -1;
+    if (src !== posted || at !== postedAt) { put('view', src); posted = src; postedAt = at; }
+    if (!to) nextUp = null;
+    else { const n = to.videoWidth ? to.currentTime : -1; if (to !== nextUp || n !== nextAt) { put('next', to); nextUp = to; nextAt = n; } }
+    const key = here + PLACE[here].file + (to ? there + cross : '') + !!shrunk;
+    if (key !== softKey && (!to || t - softAt > 60)) {
+      softKey = key;
+      softAt = t; sg.globalAlpha = 1; sg.drawImage(small(PLACE[here]), 0, 0);
+      if (to) { sg.globalAlpha = cross; sg.drawImage(small(PLACE[there]), 0, 0); }
       put('soft', soft);
       if (shrunk) {   // 창밖의 빛깔
-        const d = sg.getImageData(0, 0, soft.width, soft.height).data, a = [0, 0, 0];
-        for (let i = 0; i < d.length; i += 4) for (let j = 0; j < 3; j++) a[j] += d[i + j];
-        vary(scene, '--glow', a.map(v => Math.round(Math.min(255, v / d.length * 4 * 1.25) / 6) * 6).join(' '));
+        const a = PLACE[here].hue, b = to ? PLACE[there].hue : a;
+        vary(scene, '--glow', a.map((v, k) => Math.round(Math.min(255, (v + (b[k] - v) * (to ? cross : 0)) * 1.25) / 6) * 6).join(' '));
       }
     }
-    shrink(); sky(dt); collect(); ride(); settle(dt); breathe(dt); drawHand(dt);
+    shrink(); sky(dt); grain(); collect(); ride(); settle(dt); breathe(dt); drawHand(dt);
     gl.activeTexture(gl.TEXTURE0 + tex.fog[0]);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, GW, GH, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, bytes);
     put('hand', hand);
     const far = clamp(scrollY / Math.max(1, document.body.scrollHeight - innerHeight), 0, 1);
-    const aim = (loc, m) => { const z = Math.max(vw / wide(m), vh / tall(m)) * 1.09, fx = vw / (wide(m) * z), fy = vh / (tall(m) * z); gl.uniform4f(loc, fx, fy, (1 - fx) * (vw < vh ? AIM[m === src ? here : there] || .5 : .42), (1 - fy) * .4); };
+    const aim = (loc, m) => { const z = Math.max(vw / wide(m), vh / tall(m)) * 1.03, fx = vw / (wide(m) * z), fy = vh / (tall(m) * z); gl.uniform4f(loc, fx, fy, (1 - fx) * (vw < vh ? AIM[m === src ? here : there] || .5 : .42), (1 - fy) * .4); };
     aim(U.fit, src); aim(U.fit2, to || src); gl.uniform1f(U.cross, to ? cross : 0);
     const rain = document.body.dataset.dry ? 0 : mood[3];
     gl.uniform4f(U.air, mood[0], mood[1], mood[2], rain); gl.uniform3f(U.tint, mood[4], mood[5], mood[6]); gl.uniform3f(U.mistc, mood[7], mood[8], mood[9]); gl.uniform1f(U.home, (here === 'meadow' ? 1 - cross : 0) + (there === 'meadow' ? cross : 0)); gl.uniform1f(U.time, still ? 40 : (t / 1000) % 3600);
@@ -353,8 +376,12 @@
     } else {
       touchGlass();
       // 멈춰 있을 땐 초당 30장, 스크롤할 땐 김이 글을 놓치지 않게 매번 그린다
-      let last = 0, ly = -1;
-      const loop = t => { if (!document.hidden && (scrollY !== ly || t - last > 30)) { last = t; ly = scrollY; draw(t); } requestAnimationFrame(loop); };
+      let last = 0, ly = -1, was = 0, late = 0, seen = 0;
+      const loop = t => {
+        // 버거운 맥에서는 선명함을 한 단계씩 낮춘다
+        if (!document.hidden && was && t - was < 400) { seen++; if (t - was > 30) late++; if (seen === 90) { if (late > 25 && crisp > 1.2) { crisp -= .4; grain(); } seen = late = 0; } }
+        was = t;
+        if (!document.hidden && (scrollY !== ly || t - last > 30)) { last = t; ly = scrollY; draw(t); } requestAnimationFrame(loop); };
       requestAnimationFrame(loop);
     }
     canvas.addEventListener('webglcontextlost', () => { canvas.hidden = true; root.classList.remove('glass'); });

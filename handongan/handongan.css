@@ -52,7 +52,7 @@ html:not(.glass) [data-wipe] { background: #6b3a24; border-radius: 99px; }
 .own:focus-within .pill { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 /* 맥 화면 */
-.mac { height: 720svh; }
+.mac { height: 860svh; }
 .mac__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; color: #f3f1e8; }
 .paper { position: absolute; border-radius: 16px; background: #fbfaf5; color: #1c241f; box-shadow: 0 40px 90px rgba(0,8,3,.45); opacity: var(--in, 0); transform: translateY(calc((1 - var(--in, 0)) * 60px)); overflow: hidden; }
 .paper::before { content: ''; position: absolute; left: 18px; top: 17px; width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; box-shadow: 18px 0 #febc2e, 36px 0 #28c840; }
@@ -66,10 +66,11 @@ html:not(.glass) [data-wipe] { background: #6b3a24; border-radius: 99px; }
 .mac__say h2 { font-size: clamp(30px, 3.6vw, 54px); }
 .mac__say h2 { font-size: clamp(34px, 4.5vw, 70px); } .mac__say p { margin-top: 10px; font-size: 20px; }
 .mac__say > * { position: absolute; left: 0; bottom: 0; opacity: 0; transform: translateY(26px); transition: opacity .6s, transform .8s; }
+.mac__say > :not(.now) { pointer-events: none; visibility: hidden; transition: opacity .6s, transform .8s, visibility 0s .6s; }
 .mac__say > .now { opacity: 1; transform: none; } .mac__say > .past { transform: translateY(-26px); }
 
-.where { display: flex; flex-wrap: wrap; gap: 6px 34px; margin: 22px 0 14px; } .where button, .where label { display: inline-flex; align-items: center; min-height: 52px; font: 700 clamp(22px, 2.2vw, 32px) var(--batang); letter-spacing: -.03em; opacity: .74; cursor: pointer; transition: opacity .2s; }
-.where :is(button, label):hover { opacity: 1; } .where [aria-pressed="true"], .where .on { opacity: 1; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 9px; } .where li:focus-within label { outline: 3px solid var(--ink); outline-offset: 4px; }
+.where { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 10px 0 4px; } #places { width: 62vw; } #places h2 { font-size: clamp(30px, 3.4vw, 52px); } #places .fine { max-width: 620px; font-size: 16px; } .where button, .where label { display: inline-flex; align-items: center; min-height: 52px; font: 700 clamp(20px, 1.75vw, 27px) var(--batang); letter-spacing: -.03em; opacity: .74; cursor: pointer; transition: opacity .2s; }
+.where :is(button, label):hover { opacity: 1; } .where [aria-pressed="true"], .where .on { opacity: 1; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 9px; } .where li:focus-within label { outline: 3px solid currentColor; outline-offset: 4px; }
 
 .mix { margin-top: 24px; max-width: 520px; } .mix li { display: flex; align-items: center; gap: 18px; }
 .mix button { flex: none; width: 7em; min-height: 50px; text-align: left; font: 700 21px var(--batang); opacity: .72; } .mix button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
@@ -93,7 +94,7 @@ html:not(.glass) [data-wipe] { background: #6b3a24; border-radius: 99px; }
   .bar { font-size: 15px; } .bar > * { padding: 0 15px; }
   .paper--doc { left: 6vw; top: 45svh; width: 60vw; height: 26svh; padding: 44px 16px 0; font-size: 13px; } .paper--doc p:last-child { display: none; } .paper--sheet { display: none; } .paper--chat { left: 47vw; top: 54svh; width: 47vw; padding: 42px 14px 14px; }
   .mac__say { left: 24px; right: 24px; width: auto; bottom: 6svh; } .mac__say p { font-size: 17px; }
-  #places .block, #talk .block { padding-bottom: 10px; }
-  .day__ends span:nth-child(2) { display: none; } .foot dl { grid-template-columns: 1fr; gap: 0; } .foot dd { margin-bottom: 12px; }
+  #places { width: 100%; } .where { gap: 0 20px; } .where button, .where label { min-height: 44px; } #places .fine { font-size: 14px; line-height: 1.55; } .choosing .paper--chat { opacity: 0; } .choosing .paper--doc { height: 14svh; }
+  .foot dl { grid-template-columns: 1fr; gap: 0; } .foot dd { margin-bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
