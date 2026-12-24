@@ -14,7 +14,9 @@
     p.video.muted = p.video.loop = p.video.playsInline = true; p.video.preload = 'auto';
     if (still_) p.poster.src = still_;
     p.play = () => { if (still && still_) return; if (!p.video.src) p.video.src = p.file; p.video.play().catch(() => {}); };
-    p.frame = () => p.video.readyState >= 2 ? p.video : p.poster.naturalWidth ? p.poster : null;
+    // 덜 받은 사진은 아래가 회색이라, 다 받은 뒤에만 쓴다
+    p.photo = () => p.poster.complete && p.poster.naturalWidth ? p.poster : null;
+    p.frame = () => p.video.readyState >= 2 ? p.video : p.photo();
     return p;
   };
   // 화면 가득 까는 건 풀밭뿐이라, 큰 화면에는 4K 원본에서 뽑은 1440p 를 튼다. 나머지는 창 안에서만 보인다
@@ -324,7 +326,7 @@
     if (!p.small) {
       p.small = mk(soft.width, soft.height);
       const c = p.small.getContext('2d', { willReadFrequently: true });
-      c.drawImage(p.poster.naturalWidth ? p.poster : p.frame(), 0, 0, soft.width, soft.height);
+      c.drawImage(p.photo() || p.frame(), 0, 0, soft.width, soft.height);
       const d = c.getImageData(0, 0, soft.width, soft.height).data;
       p.hue = [0, 0, 0];
       for (let i = 0; i < d.length; i += 4) for (let j = 0; j < 3; j++) p.hue[j] += d[i + j] / d.length * 4;
@@ -365,13 +367,14 @@
     gl.uniform4f(U.air, mood[0], mood[1], mood[2], rain); gl.uniform3f(U.tint, mood[4], mood[5], mood[6]); gl.uniform3f(U.mistc, mood[7], mood[8], mood[9]); gl.uniform1f(U.home, (here === 'meadow' ? 1 - cross : 0) + (there === 'meadow' ? cross : 0)); gl.uniform1f(U.time, still ? 40 : (t / 1000) % 3600);
     gl.uniform2f(U.px, vw, vh);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (canvas.style.visibility) { canvas.style.visibility = ''; root.classList.add('glass'); }
   }
 
   let glass = false;
   try { if (gl) { setup(); glass = true; } } catch (e) { console.warn(e); }
   if (glass) {
     size();
-    root.classList.add('glass');
+    canvas.style.visibility = 'hidden';   // 첫 장면이 올 때까지는 뒤의 사진과 옅은 바탕이 대신한다
     addEventListener('resize', () => { size(); if (still) requestAnimationFrame(draw); });
     if (still) {
       const once = () => requestAnimationFrame(draw);
