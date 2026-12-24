@@ -18,8 +18,8 @@
     return p;
   };
   // 화면 가득 까는 건 풀밭뿐이라, 큰 화면에는 4K 원본에서 뽑은 1440p 를 튼다. 나머지는 창 안에서만 보인다
-  const fine = Math.max(innerWidth, innerHeight) * devicePixelRatio > 2000 && document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L150.90"') ? '-l' : '';
-  const PLACE = { meadow: place(`view/view${fine}.mp4`, `view/view${fine}.jpg`), falls: place('view/falls.mp4', 'view/falls.jpg'), fog: place('view/fog.mp4', 'view/fog.jpg'), lake: place('view/lake.mp4', 'view/lake.jpg') };
+  const fine = innerWidth > 760 && Math.max(innerWidth, innerHeight) * devicePixelRatio > 2000 && document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L150.90"') ? '-l' : '';
+  const PLACE = { meadow: place(`view/view${fine}.mp4`, `view/view${fine}.jpg`), fire: place('view/fire.mp4', 'view/fire.jpg'), fog: place('view/fog.mp4', 'view/fog.jpg'), lake: place('view/lake.mp4', 'view/lake.jpg') };
   // here 에서 there 로 스며들며 옮겨 간다. 고른 곳(chosen)이 있으면 스크롤보다 먼저다
   let here = 'meadow', there = null, cross = 0, chosen = null;
   const wake = () => { PLACE[here].play(); if (there) PLACE[there].play(); };
@@ -121,8 +121,11 @@
   const rub = mk(2, 2), bg = rub.getContext('2d'); let rubbed = 0;
   const GW = 112, GH = 72, now_ = new Float32Array(GW * GH), want = new Float32Array(GW * GH), bytes = new Uint8Array(GW * GH);
   let vw = 0, vh = 0, crisp = 2;
+  // 휴대폰은 주소창이 자리 잡으며 resize 없이도 크기가 바뀐다. 매번 재고, 달라졌을 때만 다시 잡는다
   function size() {
-    vw = canvas.clientWidth; vh = canvas.clientHeight;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h || (w === vw && h === vh)) return;
+    vw = w; vh = h;
     grain();
     hand.width = mine.width = rub.width = Math.ceil(vw / 2); hand.height = mine.height = rub.height = Math.ceil(vh / 2);
   }
@@ -186,7 +189,7 @@
   function whither() {
     const m = mac.getBoundingClientRect();
     if (m.top > -innerHeight * .1) return 'meadow';
-    if (m.bottom > innerHeight * 1.02) return now < .355 ? 'meadow' : now < .475 ? 'falls' : now < .595 ? 'fog' : now < .73 ? 'lake' : chosen === 'own' ? 'own' : now < .905 ? chosen || 'lake' : 'meadow';
+    if (m.bottom > innerHeight * 1.02) return now < .355 ? 'meadow' : now < .475 ? 'fire' : now < .595 ? 'fog' : now < .73 ? 'lake' : chosen === 'own' ? 'own' : now < .905 ? chosen || 'lake' : 'meadow';
     return chosen === 'own' ? 'own' : 'meadow';
   }
   function shrink() {
@@ -314,7 +317,7 @@
     }
   }
 
-  const AIM = { meadow: .42, falls: .3, fog: .2, lake: .82 };   // 세로 화면에서 어디를 볼지
+  const AIM = { meadow: .42, fire: .45, fog: .2, lake: .82 };   // 세로 화면에서 어디를 볼지
   let before = 0, softAt = -1e9, softKey = '', posted = null, postedAt = 0, nextUp = null, nextAt = 0;
   // 뿌연 배경과 창 불빛의 색은 장소마다 정지 사진에서 한 번만 줄여 둔다. 영상을 매번 되읽으면 크기만큼 버벅인다
   const small = p => {
@@ -331,6 +334,7 @@
   function draw(t) {
     const dt = clamp((t - before) / 1000, 0, .1); before = t;
     travel(whither(), dt);
+    size(); if (!vw) return;
     const src = PLACE[here].frame(), to = there && PLACE[there].frame();
     if (!src) return;
     const wide = m => m.videoWidth || m.naturalWidth, tall = m => m.videoHeight || m.naturalHeight;
@@ -378,8 +382,8 @@
       // 멈춰 있을 땐 초당 30장, 스크롤할 땐 김이 글을 놓치지 않게 매번 그린다
       let last = 0, ly = -1, was = 0, late = 0, seen = 0;
       const loop = t => {
-        // 버거운 맥에서는 선명함을 한 단계씩 낮춘다
-        if (!document.hidden && was && t - was < 400) { seen++; if (t - was > 30) late++; if (seen === 90) { if (late > 25 && crisp > 1.2) { crisp -= .4; grain(); } seen = late = 0; } }
+        // 버거운 기기에서는 선명함을 한 단계씩, 1.2 배까지만 낮춘다. 저전력 모드의 초당 30장은 버거운 게 아니다
+        if (!document.hidden && was && t - was < 400) { seen++; if (t - was > 45) late++; if (seen === 90) { if (late > 25 && crisp > 1.5) { crisp -= .4; grain(); } seen = late = 0; } }
         was = t;
         if (!document.hidden && (scrollY !== ly || t - last > 30)) { last = t; ly = scrollY; draw(t); } requestAnimationFrame(loop); };
       requestAnimationFrame(loop);
