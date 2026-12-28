@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>한참 — 문서를 종이처럼 펼쳐 두고 읽는 앱</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="마크다운, 한글, 워드, 엑셀, 파워포인트, PDF를 한곳에서 여는 Mac · iPad · iPhone 문서 앱. 이 페이지에서 어떤 앱인지 미리 만져 볼 수 있습니다.">
+<meta name="theme-color" content="#FDA94C">
+<link rel="alternate" hreflang="ko" href="https://putchamoe.com/hancham/"><link rel="alternate" hreflang="en" href="https://putchamoe.com/hancham/en/"><link rel="alternate" hreflang="ja" href="https://putchamoe.com/hancham/ja/"><link rel="alternate" hreflang="zh-Hans" href="https://putchamoe.com/hancham/zh/"><link rel="alternate" hreflang="x-default" href="https://putchamoe.com/hancham/en/"><link rel="canonical" href="https://putchamoe.com/hancham/">
+<meta property="og:type" content="website"><meta property="og:title" content="한참 — 문서를 종이처럼 펼쳐 두고 읽는 앱"><meta property="og:description" content="마크다운, 한글, 워드, 엑셀, 파워포인트, PDF를 한곳에서 여는 Mac · iPad · iPhone 문서 앱. 이 페이지에서 어떤 앱인지 미리 만져 볼 수 있습니다."><meta property="og:url" content="https://putchamoe.com/hancham/"><meta property="og:image" content="https://putchamoe.com/hancham/img/og-ko.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-Spotted.png"><link rel="apple-touch-icon" href="img/icon-Spotted.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="demo/paper.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#top"><img src="img/icon-Spotted.png" alt="">한참</a>
+  <nav aria-label="페이지"><a href="#what">어떤 앱</a><a href="#read">읽기</a><a href="#edit">고치기</a><a href="#files">여는 문서</a><a href="#get">받기</a></nav>
+  <details class="lang"><summary>한국어</summary><div><a href="./" lang="ko" aria-current="true">한국어</a><a href="en/" lang="en">English</a><a href="ja/" lang="ja">日本語</a><a href="zh/" lang="zh-Hans">简体中文</a></div></details><a class="btn small" href="#get">받기</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>어떤 문서든<br>종이처럼 펼쳐서</h1>
+    <div class="lead">
+      <p>한참은 문서를 읽는 앱입니다. 마크다운, 한글, 워드, 엑셀, 파워포인트, PDF까지 <b>더블클릭하면 바로 열리고</b>, 글은 그 자리에서 고칠 수 있어요.</p>
+      <p class="cta"><a class="btn" data-dl href="https://github.com/putchamoe/hannun-releases/releases/latest">Mac용 무료로 받기</a><a class="btn line" href="#app">아래에서 먼저 써 보기</a></p>
+      <p class="fine"><span data-ver>macOS 26 이상 · Apple 실리콘</span><span>iPhone · iPad는 App Store 출시 예정</span></p>
+    </div>
+  </div>
+
+  <div class="try wrap" id="app">
+    <div class="pick" role="group" aria-label="예시 문서 열기">
+      <p><b>문서를 눌러 보세요.</b> 받기 전에 만져 보는 데모입니다. 마크다운은 여기서 고쳐 볼 수도 있어요.</p>
+      <div class="deck" id="deck"></div>
+    </div>
+    <div class="cast">
+      <div class="shade" aria-hidden="true"></div>
+      <div class="app" id="win" aria-label="한참 써 보기">
+        <div class="bar">
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="title" data-r="title"></div><div class="state" data-r="state"></div>
+          <div class="tools">
+            <div class="set"><button type="button" data-r="open" title="내 파일 열기" aria-label="내 파일 열기"><svg viewBox="0 0 20 20"><path d="M2.5 15.5v-11h5l2 2h8v9z"/></svg></button></div>
+            <div class="set">
+              <button type="button" data-r="width" class="wide" title="본문 너비" aria-label="본문 너비"><svg viewBox="0 0 20 20"><path d="M2 10h16M5 7l-3 3 3 3M15 7l3 3-3 3"/></svg></button>
+              <button type="button" data-r="type" title="글꼴과 밝기" aria-label="글꼴과 밝기"><b class="ga">가<small>가</small></b></button>
+              <button type="button" data-r="toc" title="목차" aria-label="목차"><svg viewBox="0 0 20 20"><path d="M3 5h2M8 5h9M5 10h2M10 10h7M5 15h2M10 15h7"/></svg></button>
+              <button type="button" data-r="pen" title="고치기 (⌘/)" aria-label="고치기"><svg viewBox="0 0 20 20"><path d="M3 17l1-4L14 3l3 3L7 16z"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" data-r="tabs"><span class="count" data-r="count" hidden></span></div>
+        <div class="body">
+          <aside class="side" data-r="side" hidden></aside>
+          <div class="editor" data-r="editor" hidden><div class="sheet" data-r="edit"><div class="code"><pre data-r="hl" aria-hidden="true"></pre><textarea data-r="ta" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="문서 고치기"></textarea></div></div><p class="status"><span data-r="pos">1:1</span><span>UTF-8</span></p></div>
+          <div class="stage" data-r="stage"><div class="paper" data-r="paper" hidden><article class="hn-content" data-r="article"></article></div><div class="sheets" data-r="sheets" hidden></div><iframe class="view" data-r="html" sandbox="allow-scripts" title="HTML 문서" hidden></iframe></div>
+          <div class="wait" data-r="wait"><b>문서를 여는 중…</b></div>
+          <div class="note" data-r="note" role="status" hidden></div>
+        </div>
+        <div class="pop" data-r="widths" hidden><h5>본문 너비</h5><p><button data-set="width" data-v="narrow">좁게</button><button data-set="width" data-v="medium">보통</button><button data-set="width" data-v="wide">넓게</button><button data-set="width" data-v="full">전체</button></p></div>
+        <div class="pop" data-r="types" hidden><h5>제목</h5><p><button data-set="head" data-v="serif">명조</button><button data-set="head" data-v="sans">고딕</button></p><h5>본문</h5><p><button data-set="body" data-v="serif">명조</button><button data-set="body" data-v="sans">고딕</button></p><h5>밝기</h5><p><button data-set="theme" data-v="light">밝게</button><button data-set="theme" data-v="dark">어둡게</button></p></div>
+        <input type="file" data-r="file" multiple hidden>
+        <div class="dropmsg" aria-hidden="true">여기에 놓으면 펼쳐집니다</div>
+      </div>
+    </div>
+    <p class="under">한글 · 워드 · 엑셀 · 파워포인트 예시는 한참이 그린 모습을 담은 그림입니다. 내 파일은 마크다운 · 텍스트 · JSON · HTML만 열 수 있고, 이 브라우저 밖으로 보내지 않습니다. 예시의 책방과 행사는 지어낸 것입니다.</p>
+  </div>
+</section>
+
+<section class="what" id="what">
+  <div class="wrap">
+    <h2>받은 파일을 열려고<br>프로그램부터 찾지 않도록</h2>
+    <div class="cut" id="cut" style="--x:46%">
+      <pre class="raw" aria-hidden="true"># 이번 주 정리
+
+회의에서 정한 것만 **짧게** 적습니다. 자세한 이야기는 각자 문서에 남겨 두고, 여기에는 누가 언제까지 무엇을 하는지만 모읍니다.
+
+| 할 일 | 누가 | 언제 |
+|:--|:--|:--|
+| 안내문 고치기 | 디자인 | 수요일 |
+| 의자 빌리기 | 운영 | 목요일 |
+
+- [x] 날짜 정하기
+- [ ] ~~수요일~~ **목요일**에 문자 보내기
+
+&gt; 모르는 건 `질문.md`에 모아 두기</pre>
+      <div class="made"><h3>이번 주 정리</h3><p>회의에서 정한 것만 <b>짧게</b> 적습니다. 자세한 이야기는 각자 문서에 남겨 두고, 여기에는 누가 언제까지 무엇을 하는지만 모읍니다.</p><table><tr><th>할 일<th>누가<th>언제<tr><td>안내문 고치기<td>디자인<td>수요일<tr><td>의자 빌리기<td>운영<td>목요일</table><p class="ck"><i class="on">✓</i>날짜 정하기</p><p class="ck"><i></i><span><s>수요일</s> <b>목요일</b>에 문자 보내기</span></p><blockquote>모르는 건 <code>질문.md</code>에 모아 두기</blockquote></div>
+      <input type="range" min="4" max="96" value="46" aria-label="원문과 한참으로 본 모습 비교">
+      <span class="tag l">그냥 열면</span><span class="tag r">한참으로 열면</span>
+    </div>
+    <ol class="why">
+      <li><h3>기호투성이 .md 파일</h3><p>AI에게 받은 답이나 개발 문서는 대부분 마크다운입니다. 메모장으로 열면 <code>#</code>과 <code>**</code>가 그대로 보이지만, 한참은 제목은 제목으로, 표는 표로 보여 줍니다.</p></li>
+      <li><h3>보기만 하면 되는 한글 · 오피스</h3><p>신청서 한 장 확인하려고 큰 프로그램을 켤 필요가 없습니다. 한참에서 읽고, 고칠 일이 생기면 버튼 하나로 원래 앱을 엽니다.</p></li>
+      <li><h3>여기저기 흩어지는 창</h3><p>형식이 달라도 한 창의 탭으로 모입니다. Mac과 iPad에서는 화면을 나눠 네 개까지 나란히 볼 수 있어요.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="read" id="read">
+  <div class="wrap two">
+    <div><h2>오래 읽어도<br>편하게</h2><p>책상 위에 종이 한 장. 읽는 데 필요 없는 것은 모두 치웠습니다.</p>
+    <ul class="list"><li><b>종이 폭</b>네 가지 가운데 눈에 편한 너비를 고릅니다.</li><li><b>글꼴</b>제목과 본문을 명조와 고딕으로 따로 고릅니다.</li><li><b>목차와 쪽 목록</b>긴 문서는 옆에 펼쳐 두고 골라 갑니다.</li><li><b>수식 · 그림 · 코드</b>수식과 순서도까지 그려 주고, 그림은 눌러서 크게 봅니다.</li><li><b>어두운 화면</b>종이도 함께 어두워집니다.</li></ul></div>
+    <figure class="shot" data-shot="mac-dark" data-alt="어두운 화면으로 문서를 읽는 Mac의 한참"></figure>
+  </div>
+</section>
+
+<section class="edit" id="edit">
+  <div class="wrap">
+    <h2>읽다가 바로 고치기</h2>
+    <p class="sub">틀린 글자를 봤다면 <kbd>⌘</kbd> <kbd>/</kbd>. 왼쪽에서 고치면 오른쪽 종이가 바로 따라 바뀝니다. 다시 누르면 읽던 화면으로 돌아와요.</p>
+    <figure class="shot" data-shot="mac-split" data-alt="왼쪽에서 원문을 고치고 오른쪽에서 결과를 보는 화면"></figure>
+    <div class="cols"><p><b>고친 글자만 바뀝니다</b>파일의 글자 방식과 줄바꿈을 그대로 두고 저장합니다. 여럿이 함께 쓰는 문서도 고친 줄만 달라져요.</p><p><b>빈 종이도 바로</b>새 문서는 이름을 묻지 않고 열립니다. 저장하지 않고 닫아도 다음에 켤 때 그대로 있어요.</p><p><b>다른 앱에서 고쳐도</b>파일이 바뀌면 알아서 다시 읽습니다. 고치던 중이었다면 어느 쪽을 남길지 먼저 묻습니다.</p></div>
+    <button class="btn" type="button" id="tryEdit">위의 창에서 고쳐 보기</button>
+  </div>
+</section>
+
+<section class="files" id="files">
+  <div class="wrap">
+    <h2>여는 문서</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>문서<th>확장자<th>보기<th>고치기</thead>
+      <tbody>
+      <tr><th>마크다운<td>.md .markdown<td>○<td>○
+      <tr><th>텍스트<td>.txt<td>○<td>○
+      <tr><th>데이터<td>.json .xml .yaml<td>○<td>○
+      <tr><th>PDF<td>.pdf<td>○<td>—
+      <tr><th>한글<td>.hwp .hwpx<td>○<td>원래 앱에서
+      <tr><th>워드<td>.docx .docm<td>○<td>원래 앱에서
+      <tr><th>엑셀<td>.xlsx .xlsm<td>○<td>원래 앱에서
+      <tr><th>파워포인트<td>.pptx .pptm<td>○<td>원래 앱에서
+      <tr><th>HTML<td>.html .htm .xhtml<td>○<td>원래 앱에서
+    </table></div>
+    <div class="pair"><figure class="shot" data-shot="mac-hwpx" data-alt="한글 신청서를 연 한참"></figure><figure class="shot" data-shot="mac-xlsx" data-alt="엑셀 정산표를 걸러 보는 한참"></figure></div>
+    <details><summary>미리 알아 두세요</summary><ul>
+      <li>옛 형식인 .doc · .xls · .ppt와 암호가 걸린 한글 문서는 열지 않습니다.</li>
+      <li>한컴 글꼴은 들어 있지 않습니다. 기기에 있으면 쓰고, 없으면 비슷한 글꼴로 보여 줍니다.</li>
+      <li>오피스 문서의 수식과 일부 차트, 워드 메모는 보이지 않습니다. 파워포인트의 전환 효과와 발표 화면도 없습니다.</li>
+      <li>매크로는 실행하지 않습니다. 매크로가 든 문서라고 알려 주고 내용만 보여 줍니다.</li>
+      <li>HTML은 인터넷을 막은 채로 엽니다. 필요하면 그 문서만 허용할 수 있어요.</li></ul></details>
+  </div>
+</section>
+
+<section class="devices" id="devices">
+  <div class="wrap">
+    <h2>책상에서도, 손안에서도</h2>
+    <p class="sub">실제 앱 화면입니다. Mac에서는 더블클릭으로, iPhone과 iPad에서는 파일 앱이나 공유 버튼으로 엽니다.</p>
+    <div class="trio"><figure class="shot pad" data-shot="mac-panes" data-alt="Mac에서 마크다운과 한글 문서를 나란히 연 한참"></figure><figure class="shot pad half" data-shot="ipad-toc" data-alt="iPad에서 목차와 함께 읽는 한참"></figure><figure class="shot pad half" data-shot="ipad-split" data-alt="iPad에서 원문과 미리보기를 나란히 두고 고치는 한참"></figure><figure class="shot phone" data-shot="iphone-md" data-alt="iPhone에서 마크다운을 읽는 한참"></figure><figure class="shot phone" data-shot="iphone-hwpx" data-alt="iPhone에서 한글 문서를 읽는 한참"></figure><figure class="shot phone" data-shot="iphone-edit" data-alt="iPhone에서 문서를 고치는 한참"></figure><figure class="shot phone" data-shot="iphone-home" data-alt="최근 파일이 보이는 iPhone 첫 화면"></figure></div>
+  </div>
+</section>
+
+<section class="name">
+  <div class="wrap">
+    <div class="icons"><img src="img/icon-Spotted.png" alt="점박이 코숏"><img src="img/icon-RussianBlue.png" alt="러시안블루"><img src="img/icon-Calico.png" alt="삼색이"></div>
+    <blockquote>종이를 깔아 두면 고양이가 올라와 한참을 잡니다.<br>문서도 그렇게 편히 펼쳐 두고<br>한참 읽으면 좋겠습니다.</blockquote>
+    <p>탭 위에서 자는 고양이는 세 마리 가운데 고릅니다. 앱 아이콘도 함께 바뀌고, 원하지 않으면 끌 수 있어요.</p>
+  </div>
+</section>
+
+<section class="safe">
+  <div class="wrap two"><h2>문서는<br>기기를 떠나지<br>않습니다</h2><div><p>계정도, 로그인도, 광고도 없습니다. 어떤 문서를 열었는지 저도 알 수 없어요. 문서는 모두 기기 안에서 엽니다.</p><p>인터넷은 두 가지에만 씁니다. Mac 앱이 새 버전을 확인할 때, 그리고 HTML 문서에서 직접 허용했을 때. 새 버전 확인은 설정에서 끌 수 있습니다.</p><p><a href="privacy/">개인정보처리방침</a></p></div></div>
+</section>
+
+<section class="get" id="get">
+  <div class="wrap">
+    <h2>받기</h2>
+    <div class="ways">
+      <article><h3>홈페이지</h3><p class="price">무료</p><p>Mac용. 모든 기능이 들어 있고, 새 버전은 앱 안에서 알려 줍니다.</p><a class="btn" data-dl href="https://github.com/putchamoe/hannun-releases/releases/latest">.dmg 받기</a></article>
+      <article><h3>App Store</h3><p class="price">유료 · 출시 예정</p><p>한 번 사면 Mac · iPad · iPhone 모두에서. 가족 공유가 됩니다. Mac용 기능은 홈페이지 버전과 같아요.</p><span class="btn off">준비하고 있어요</span></article>
+    </div>
+    <p class="fine"><span>macOS 26 · iOS 26 · iPadOS 26 이상</span><span>Mac은 Apple 실리콘(M1 이후)</span><span>한국어 · English · 日本語 · 简体中文</span></p>
+    <div class="faq">
+      <details><summary>한눈을 쓰고 있었는데, 한참은 다른 앱인가요?</summary><p>같은 앱입니다. 이름과 겉모습이 바뀌고 여는 문서가 늘었어요. 한눈에서 업데이트하면 한참이 되고, 설정과 열어 둔 문서는 그대로예요.</p></details>
+      <details><summary>더블클릭했을 때 한참으로 열리게 하려면요?</summary><p>설정 › 일반 › 기본 앱에서 형식마다 고릅니다. 마크다운만 한참으로 열고 PDF는 쓰던 앱으로 두어도 됩니다. HTML만 Finder에서 정하는데, 같은 자리의 「설정 방법…」을 누르면 순서가 나옵니다.</p></details>
+      <details><summary>인터넷이 없어도 되나요?</summary><p>네. 수식과 순서도, 글꼴까지 앱 안에 들어 있습니다.</p></details>
+      <details><summary>문서 속 그림이 안 보여요</summary><p>문서가 있는 폴더를 한 번 허용해 주세요. 그림 자리를 누르면 허용 창이 열립니다. 인터넷 주소로 걸린 그림은 불러오지 않습니다.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><p><a href="help/">도움말</a><a href="support/">지원</a><a href="privacy/">개인정보처리방침</a></p><p>본 제품은 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.</p><p>© 2026 <a href="https://putchamoe.com/">풋참외</a></p></div></footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>

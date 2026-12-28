@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>HANCHAM Help</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FDA94C"><link rel="alternate" hreflang="ko" href="https://putchamoe.com/hancham/help/"><link rel="alternate" hreflang="en" href="https://putchamoe.com/hancham/en/help/"><link rel="alternate" hreflang="ja" href="https://putchamoe.com/hancham/ja/help/"><link rel="alternate" hreflang="zh-Hans" href="https://putchamoe.com/hancham/zh/help/">
+<link rel="icon" href="../../img/icon-Spotted.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&display=swap"><link rel="stylesheet" href="../../style.css"></head>
+<body class="doc" lang="en"><header class="top"><a class="logo" href="../"><img src="../../img/icon-Spotted.png" alt="">HANCHAM</a><nav><a href="../help/" aria-current="page">Help</a><a href="../support/">Support</a><a href="../privacy/">Privacy Policy</a></nav><a class="btn small" href="../#get">Download</a></header>
+<main class="wrap"><aside><b>Contents</b><a href="#s1">Getting started</a><a href="#s2">Supported files</a><a href="#s3">Hangul, Office, and HTML documents</a><a href="#s4">The window (Mac)</a><a href="#s5">Multiple panes (Mac · iPad)</a><a href="#s6">View modes — ⌘/</a><a href="#s7">Zoom</a><a href="#s8">Syntax Palette — hold ⌥ (Mac)</a><a href="#s9">Keyboard shortcuts</a><a href="#s10">Preview features</a><a href="#s11">Editing features</a><a href="#s12">Managing files</a><a href="#s13">PDF</a><a href="#s14">Settings (⌘,)</a><a href="#s15">Data View (JSON · XML · YAML)</a><a href="#s16">The cat</a><a href="#s17">iPad · iPhone</a><a href="#s18">Open source and notices</a></aside><article><h1>Help</h1><h2 id="s1">Getting started</h2>
+<ul>
+<li><strong>Open a file</strong>: double-click it in Finder (once Hancham is your default app), press <code>⌘O</code>, drag a file onto the window, or pick from recent documents in the clock (⏱) menu</li>
+<li><strong>New document</strong>: press <code>⌘N</code> or click <code>+</code> in the tab bar. A <strong>scratch document</strong> opens right away — no save dialog. It&#39;s backed up automatically and is still there after you quit and reopen the app. Press <code>⌘S</code> to save it as a regular file.</li>
+<li><strong>Default app</strong>: in Settings › General › Default App, you can set Hancham as the default for Markdown, plain text, PDF, data, Hangul, and Office documents, one type at a time. Because of a macOS rule, HTML is set in Finder instead: click <strong>How to Set…</strong> in the same place for the steps.</li>
+</ul>
+<h2 id="s2">Supported files</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Extensions</th>
+<th>Preview</th>
+<th>Edit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Markdown</td>
+<td><code>.md</code> <code>.markdown</code> <code>.mdown</code> <code>.mkd</code></td>
+<td>Rendered</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Plain text</td>
+<td><code>.txt</code></td>
+<td>— (opens in the editor)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>JSON · XML</td>
+<td><code>.json</code> <code>.xml</code></td>
+<td>Source, Tree, or List, as set</td>
+<td>✅ with highlighting</td>
+</tr>
+<tr>
+<td>YAML</td>
+<td><code>.yaml</code> <code>.yml</code></td>
+<td>Source + folding</td>
+<td>✅ with highlighting</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td><code>.pdf</code></td>
+<td>Built-in viewer</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Hangul (Korean word processor)</td>
+<td><code>.hwp</code> <code>.hwpx</code></td>
+<td>View only</td>
+<td>In the original app</td>
+</tr>
+<tr>
+<td>Word · Excel · PowerPoint</td>
+<td><code>.docx</code> <code>.xlsx</code> <code>.pptx</code> · with macros: <code>.docm</code> <code>.xlsm</code> <code>.pptm</code></td>
+<td>View only</td>
+<td>In the original app</td>
+</tr>
+<tr>
+<td>HTML</td>
+<td><code>.html</code> <code>.htm</code> <code>.xhtml</code></td>
+<td>View only (scripts run)</td>
+<td>In a browser or another app</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Every type opens the same ways — <code>⌘O</code>, drag from Finder, the location button (Mac), the Files button (iPhone and iPad), or a link inside a document</li>
+<li>A link like <code>[other doc](./other.md)</code> inside a document also opens in a new Hancham tab, as long as it points to one of the types above</li>
+</ul>
+<h2 id="s3">Hangul, Office, and HTML documents</h2>
+<p>Hangul, Word, Excel, PowerPoint, and HTML documents are <strong>view only</strong>. When you need to edit one, Hancham hands it to another app.</p>
+<ul>
+<li><strong>Edit in Original App (Hangul · Office)</strong>: click the button where the pencil usually is (<code>⌘/</code>). On Mac, the original app, such as Word or Hancom Office, opens right away. On iPhone and iPad, you pick an app from the share sheet. Save to the same file and Hancham updates by itself</li>
+<li><strong>Excel</strong>: drag the edges of the headers to resize columns and rows, and use the button in a title cell to show only the values you need. If a sheet has no buttons, click a column header (A · B …) to get one. This only changes what you see; the file stays the same</li>
+<li><strong>HTML</strong>: scripts run, so pages look as they do in a browser, but the internet is blocked at first. If something needs to load, a notice appears. Click <strong>Allow Internet Access</strong> only for documents you trust. It lasts until you close that tab. The button in the pencil&#39;s place opens the document in your default browser on Mac, or in an app you choose on iPhone and iPad</li>
+<li><strong>Macros</strong>: you can read documents that contain macros, but the macros are never run</li>
+</ul>
+<h3>What may be missing or look different</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hangul</td>
+<td>Password-protected documents don&#39;t open. Hancom fonts aren&#39;t included, so a similar font is used if yours doesn&#39;t have them</td>
+</tr>
+<tr>
+<td>Word · Excel · PowerPoint</td>
+<td>Math equations placed in a document, special charts, and Word comments aren&#39;t shown. Excel shows the values saved in the file without recalculating, so a cell with no saved value looks empty. There is no sorting, and no PowerPoint transitions or slide show</td>
+</tr>
+<tr>
+<td>HTML</td>
+<td>Embedded maps and YouTube players don&#39;t appear, even with internet access allowed</td>
+</tr>
+<tr>
+<td>Older Office formats</td>
+<td><code>.doc</code> <code>.xls</code> <code>.ppt</code> don&#39;t open</td>
+</tr>
+</tbody></table></div>
+<p>Excel and HTML documents can&#39;t be exported to PDF. On Mac, previewing with the space bar in Finder doesn&#39;t work for Hangul, Office, or HTML documents either.</p>
+<h2 id="s4">The window (Mac)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What&#39;s there</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Title bar</td>
+<td>Document status on the left. On the right, three groups of buttons — <strong>Go</strong> (clock: tabs and recent documents / location: show in Finder) · <strong>View</strong> (content width / table of contents / switch view) · <strong>Export &amp; app</strong> (share / settings)</td>
+</tr>
+<tr>
+<td>Tab bar</td>
+<td>Open documents (type icon + name) · <code>+</code> for a new document · a tab count on the right when two or more tabs are open</td>
+</tr>
+<tr>
+<td>Status bar</td>
+<td>Only while editing — line:column · encoding (click to reopen with another encoding) · line ending style</td>
+</tr>
+</tbody></table></div>
+<p>When there are more tabs than fit, the tab bar scrolls sideways (trackpad swipe or mouse wheel). Drag a tab to reorder it — the new order is kept the next time you open the app. Right-click a tab for <strong>Close Other Tabs · Close Tabs to the Left · Close Tabs to the Right</strong> (files are not deleted).</p>
+<h2 id="s5">Multiple panes (Mac · iPad)</h2>
+<p>Split the window across and down to view <strong>up to 4</strong> documents at once. On iPad, a smaller screen fits fewer. There, drag a tab to the edge of a pane, or touch and hold a tab and choose <strong>Open to the Right · Open Below</strong>. With a keyboard connected, the shortcuts are the same.</p>
+<ul>
+<li><strong>Split</strong>: drag a tab to the edge of a pane, or choose <strong>View › Split Right</strong> (<code>⌘\</code>) · <strong>Split Down</strong> (<code>⌘⇧\</code>). Splitting in the same direction keeps panes equal (<code>⌘\</code> three times = 4 columns)</li>
+<li><strong>Close Pane</strong>: <code>⌘⌥W</code> or the ✕ on the pane header. The tab stays in the tab bar</li>
+<li><strong>Move</strong>: drag the file name on a pane header to move it, or to swap two panes</li>
+<li><strong>Even out</strong>: double-click a divider to make the panes in that row equal</li>
+<li>Shortcuts and menus act on the pane you clicked last, and the layout is kept the next time you open the app</li>
+</ul>
+<h2 id="s6">View modes — <code>⌘/</code></h2>
+<p>Cycles through <strong>Preview → Split → Editor</strong>.</p>
+<ul>
+<li><strong>Preview</strong>: the rendered document, full window. Default for Markdown files</li>
+<li><strong>Split</strong>: editor on the left, preview on the right. Drag the divider to resize; each tab remembers its position. Both sides scroll together</li>
+<li><strong>Editor</strong>: the editor, full window. Default for <code>.txt</code></li>
+<li>On Mac, data documents (<code>.json</code> <code>.xml</code> <code>.yaml</code>) also open in Split view like Markdown, with the source and the view side by side — see &quot;Data View&quot; below</li>
+</ul>
+<h2 id="s7">Zoom</h2>
+<p>Same everywhere: <strong>pinch on the trackpad</strong> or <strong>⌘ + scroll</strong>.</p>
+<ul>
+<li>Preview: page scale (zoom out to see more of the document at once)</li>
+<li>Editor: font size (10–24 pt)</li>
+<li>PDF: page scale</li>
+<li>Also works inside the image and diagram zoom window</li>
+<li>From the menu: <code>⌘ +</code> / <code>⌘ −</code> / <code>⌘ 0</code> (remembered separately for preview and editor)</li>
+</ul>
+<h2 id="s8">Syntax Palette — hold <code>⌥</code> (Mac)</h2>
+<p>While editing, hold <code>⌥</code> (Option) and the palette opens at the bottom right. It&#39;s laid out like your keyboard; while you hold <code>⌥</code>, press a key to apply that format. <strong>Every format is a toggle</strong> — press the same key again to remove it.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1–6, 0</td>
+<td>Heading 1–6 · Body</td>
+<td>A</td>
+<td>Cycle headings</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Bold (<code>⌘B</code>)</td>
+<td>D</td>
+<td>Italic (<code>⌘I</code>)</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Strikethrough</td>
+<td>G</td>
+<td>Inline code</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Bullet</td>
+<td>J</td>
+<td>Numbered list</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Checkbox</td>
+<td>L</td>
+<td>Quote</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Link (<code>⌘K</code>)</td>
+<td>X</td>
+<td>Image</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Code block (<code>⌘⇧K</code>)</td>
+<td>V</td>
+<td>Table</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Divider</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h2 id="s9">Keyboard shortcuts</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>⌘O</code> / <code>⌘N</code> / <code>⌘S</code> / <code>⌘W</code></td>
+<td>Open / New document / Save / Close tab</td>
+</tr>
+<tr>
+<td><code>⌘/</code></td>
+<td>Switch between view and edit</td>
+</tr>
+<tr>
+<td><code>⌘F</code></td>
+<td>Find (in preview and editor)</td>
+</tr>
+<tr>
+<td><code>⌘⇧T</code></td>
+<td>Table of contents</td>
+</tr>
+<tr>
+<td><code>⌘1–9</code></td>
+<td>Go to tab 1–9</td>
+</tr>
+<tr>
+<td><code>⌘⇧[</code> / <code>⌘⇧]</code></td>
+<td>Previous / next tab</td>
+</tr>
+<tr>
+<td><code>⌘B</code> / <code>⌘I</code> / <code>⌘K</code> / <code>⌘⇧K</code></td>
+<td>Bold / italic / link / code block (while editing)</td>
+</tr>
+<tr>
+<td><code>⌘\</code> / <code>⌘⇧\</code> / <code>⌘⌥W</code></td>
+<td>Split Right / Split Down / Close Pane (Mac)</td>
+</tr>
+<tr>
+<td><code>⌘,</code></td>
+<td>Settings</td>
+</tr>
+</tbody></table></div>
+<h2 id="s10">Preview features</h2>
+<ul>
+<li><strong>Change fonts quickly</strong>: Click the &quot;Aa&quot; button in the toolbar to switch the body and heading fonts (serif or sans-serif) and the theme (automatic, light, or dark). It changes the same values as Settings › Preview, so your choice applies to every document and stays the next time you open Hancham.</li>
+<li><strong>Table of contents</strong>: <code>⌘⇧T</code> or the table of contents button — a sidebar on the left; drag to resize. Click an entry to jump to it</li>
+<li><strong>Content width</strong>: Full / Wide / Medium / Narrow. The width you choose is the width of the paper</li>
+<li><strong>Document info note</strong>: details written at the top of a document (front matter) appear as a note on the paper. If there is a date, it gets a round postmark</li>
+<li><strong>Zoom into images and diagrams</strong>: click to open a larger view. Drag to move, pinch or ⌘ + scroll to zoom, double-click to toggle fit ⇄ 100%, <code>Esc</code> to close. Switching to another tab closes it too</li>
+<li><strong>Links between documents</strong>: clicking <code>[doc](./other.md)</code> opens it in a new tab (<code>doc.md#section</code> jumps to that heading). Web links open in your browser</li>
+<li>Supports <strong>Mermaid diagrams and math (KaTeX)</strong></li>
+</ul>
+<h2 id="s11">Editing features</h2>
+<ul>
+<li>Full support for Korean, Japanese, and Chinese input (IME) — formatting never interferes while you compose characters</li>
+<li>Markdown syntax highlighting, line numbers, current line highlight</li>
+<li><strong>Byte-for-byte saving</strong> — encoding, BOM, and line endings stay exactly as they were</li>
+<li>If text looks garbled, click the encoding in the status bar to reopen the file with a different encoding</li>
+</ul>
+<h2 id="s12">Managing files</h2>
+<ul>
+<li><strong>Outside changes</strong>: when another app changes an open file, Hancham reloads it automatically. If you were editing, Hancham asks first</li>
+<li><strong>Unsaved edits are kept</strong>: if the app quits before you save, your edits come back — marked with ● — the next time you open it. Closing a tab with unsaved edits asks first</li>
+<li><strong>Session restore</strong>: quit and reopen, and your tabs, view modes, and scroll positions are right where you left them</li>
+<li><strong>Reopen a closed window (Mac)</strong>: if you closed the window with the red button, choose <strong>Window › HANCHAM</strong> in the menu bar</li>
+<li><strong>Allow access to image folders</strong>: if a document&#39;s images don&#39;t show, click &quot;Allow Folder&quot; in the box shown in the image&#39;s place, or in the notice bar at the top (a macOS security requirement)</li>
+</ul>
+<h2 id="s13">PDF</h2>
+<ul>
+<li><strong>Page list</strong>: click the table of contents button to open page thumbnails — a left panel on Mac and iPad, a sheet on iPhone</li>
+<li>PDF files open in the built-in viewer (it remembers your page)</li>
+<li><strong>Export Markdown to PDF</strong>: choose File › <strong>Export as PDF…</strong>, then in the save dialog, choose the <strong>format</strong> (one continuous page / A4 pages), <strong>scale</strong>, and whether to <strong>fit wide tables and diagrams</strong> to the page</li>
+</ul>
+<h2 id="s14">Settings (<code>⌘,</code>)</h2>
+<ul>
+<li><strong>General</strong>: theme (Auto/Light/Dark) · language (Korean/English/Japanese/Chinese, applies after restart) · detect outside changes · default app · Automatically check for updates · <strong>Install updates automatically</strong> (free Mac version from our website only — when on, the update installs as you quit Hancham and shows what&#39;s new the next time you open it)<ul>
+<li>Default app — for types where Hancham is already the default, you&#39;ll see <strong>&quot;Default&quot;</strong> instead of a button</li>
+</ul>
+</li>
+<li><strong>Preview</strong>: content width · body typeface (Serif/Sans-serif) · heading typeface · font size · <strong>Data View</strong> (Source/Tree/List)</li>
+<li><strong>Editor</strong>: monospaced font · font size</li>
+</ul>
+<h2 id="s15">Data View (JSON · XML · YAML)</h2>
+<p>Data documents are read in the preview with <strong>collapsible sections</strong>. Choose how they look in <strong>Settings › Preview › Data View</strong>. Change it with a document open and it redraws on the spot.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>View</th>
+<th>What it looks like</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Source</strong> (default)</td>
+<td>The file exactly as written, folding at each bracket — just like an editor such as VS Code. A folded line shows as <code>{ … },</code></td>
+</tr>
+<tr>
+<td><strong>Tree</strong></td>
+<td>Drops the quotes and brackets and shows only names and values. The small number next to a folded line is how many items are inside. Runs of items with the same shape become a <strong>table</strong>, shown 200 rows at a time with &quot;Show N more rows&quot; to continue</td>
+</tr>
+<tr>
+<td><strong>List</strong></td>
+<td>Key, type, and value in three columns — the same layout as an Xcode property list</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>YAML</strong> shows in Source only and folds <strong>by indentation</strong>. Tree and List views for YAML are coming in an update</li>
+<li>Large files (more than 1,000 nodes) open with <strong>only the first two levels</strong> expanded</li>
+<li>Zoom, Find, PDF export, theme, and content width all work just as they do for Markdown</li>
+<li><strong>Text inside a folded section isn&#39;t found by Find</strong> — it isn&#39;t on screen. Expand it first, then search</li>
+<li>You can&#39;t edit values in the preview. To make changes, press <code>⌘/</code> to switch to the editor, edit, and save with <code>⌘S</code></li>
+</ul>
+<h2 id="s16">The cat</h2>
+<p>Lay a document out like paper, and a cat climbs up for a nap.</p>
+<ul>
+<li><strong>Cat on Tabs (Mac · iPad)</strong>: it sleeps on the tab of the document you&#39;re reading. Turn it off in <strong>Settings › General › Cat on Tabs</strong></li>
+<li><strong>Play with the Cat</strong>: on Mac, move the pointer over a document and the cat wakes up and chases it. On iPhone and iPad, it drops by shortly after you open a document. You can also tap to wake the cat on the start screen, or the one on the tabs on iPad. Text and links under the cat still work</li>
+<li><strong>When you want quiet</strong>: turn off <strong>Play with the Cat</strong> in Settings, and the cat stays off your documents</li>
+<li><strong>Choose your cat</strong>: under <strong>Cat</strong> in Settings, pick Spotted Korean Shorthair · Russian Blue · Calico. The app icon changes too</li>
+</ul>
+<h2 id="s17">iPad · iPhone</h2>
+<ul>
+<li><strong>Open a file</strong>: tap the Files button and pick a document from the Files app. It opens in place, and your edits are saved to the original</li>
+<li><strong>New document</strong>: tap <code>+</code> and a blank document opens right away. The pencil button edits the document you are viewing</li>
+<li><strong>Documents shared to you</strong>: you can edit files you receive through Mail or a messaging app right away. When you save, you choose where to keep the edited version. The file you received stays as it was</li>
+<li><strong>Syntax Palette</strong>: tap the button at the bottom right of the editor</li>
+<li><strong>Split View (iPad)</strong>: editor and preview side by side — drag the divider to resize. Both sides scroll together</li>
+<li><strong>Table of contents (iPhone)</strong>: at the bottom right, above the Files button</li>
+<li><strong>Find &amp; Replace</strong>: on iPad, use the menu bar</li>
+<li><strong>Zoom</strong>: pinch with two fingers</li>
+</ul>
+<h2 id="s18">Open source and notices</h2>
+<p>Hangul documents are shown with rhwp, and Office documents with Silurus OOXML. The full list of open source software in Hancham, with licenses, is in About HANCHAM inside the app.</p>
+<p>This product was developed with reference to the Hangul document file (.hwp) specification published by Hancom Inc.</p>
+</article></main>
+<footer><div class="wrap"><p><a href="../../help/" lang="ko">한국어</a><a href="../../en/help/" lang="en">English</a><a href="../../ja/help/" lang="ja">日本語</a><a href="../../zh/help/" lang="zh-Hans">简体中文</a></p><p>© 2026 풋참외</p></div></footer></body></html>

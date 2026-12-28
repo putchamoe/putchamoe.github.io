@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>한참 도움말</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FDA94C"><link rel="alternate" hreflang="ko" href="https://putchamoe.com/hancham/help/"><link rel="alternate" hreflang="en" href="https://putchamoe.com/hancham/en/help/"><link rel="alternate" hreflang="ja" href="https://putchamoe.com/hancham/ja/help/"><link rel="alternate" hreflang="zh-Hans" href="https://putchamoe.com/hancham/zh/help/">
+<link rel="icon" href="../img/icon-Spotted.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&display=swap"><link rel="stylesheet" href="../style.css"></head>
+<body class="doc" lang="ko"><header class="top"><a class="logo" href="../"><img src="../img/icon-Spotted.png" alt="">한참</a><nav><a href="../help/" aria-current="page">도움말</a><a href="../support/">지원</a><a href="../privacy/">개인정보처리방침</a></nav><a class="btn small" href="../#get">받기</a></header>
+<main class="wrap"><aside><b>차례</b><a href="#s1">시작하기</a><a href="#s2">열 수 있는 문서</a><a href="#s3">한글 · 오피스 · HTML 문서</a><a href="#s4">화면 구성 (Mac)</a><a href="#s5">여러 칸 보기 (Mac · iPad)</a><a href="#s6">보기 모드 — ⌘/</a><a href="#s7">확대·축소</a><a href="#s8">문법 팔레트 — ⌥ 길게 누르기 (Mac)</a><a href="#s9">주요 단축키</a><a href="#s10">프리뷰 기능</a><a href="#s11">편집 기능</a><a href="#s12">파일 관리</a><a href="#s13">PDF</a><a href="#s14">설정 (⌘,)</a><a href="#s15">데이터 문서 보기 (JSON · XML · YAML)</a><a href="#s16">고양이</a><a href="#s17">iPad · iPhone</a><a href="#s18">오픈소스와 고지</a></aside><article><h1>도움말</h1><h2 id="s1">시작하기</h2>
+<ul>
+<li><strong>파일 열기</strong>: 파인더 더블클릭(기본 앱 설정 시), <code>⌘O</code>, 창에 파일 드래그, 시계(⏱) 메뉴의 최근 문서</li>
+<li><strong>새 문서</strong>: <code>⌘N</code> 또는 탭 줄의 <code>+</code> — 저장 위치를 묻지 않는 <strong>임시 문서</strong>가 바로 열립니다. 내용은 자동 백업되고, 앱을 껐다 켜도 그대로 남습니다. <code>⌘S</code> 로 저장하면 일반 파일이 됩니다.</li>
+<li><strong>기본 앱 설정</strong>: 설정 &gt; 일반 &gt; 기본 앱에서 마크다운 · 일반 텍스트 · PDF · 데이터 문서 · 한글 · 오피스를 따로 등록할 수 있습니다. HTML은 macOS 규칙 때문에 Finder에서 정합니다 — 같은 자리의 <strong>설정 방법…</strong> 버튼을 누르면 순서가 나옵니다.</li>
+</ul>
+<h2 id="s2">열 수 있는 문서</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>종류</th>
+<th>확장자</th>
+<th>프리뷰(보기)</th>
+<th>편집</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>마크다운</td>
+<td><code>.md</code> <code>.markdown</code> <code>.mdown</code> <code>.mkd</code></td>
+<td>렌더</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>일반 텍스트</td>
+<td><code>.txt</code></td>
+<td>— (편집기로 열림)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>JSON · XML</td>
+<td><code>.json</code> <code>.xml</code></td>
+<td>원문 · 트리 · 목록 중 설정한 방식</td>
+<td>✅ 구문 강조</td>
+</tr>
+<tr>
+<td>YAML</td>
+<td><code>.yaml</code> <code>.yml</code></td>
+<td>원문 + 접기</td>
+<td>✅ 구문 강조</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td><code>.pdf</code></td>
+<td>전용 뷰어</td>
+<td>—</td>
+</tr>
+<tr>
+<td>한글</td>
+<td><code>.hwp</code> <code>.hwpx</code></td>
+<td>보기 전용</td>
+<td>원래 앱에서</td>
+</tr>
+<tr>
+<td>워드 · 엑셀 · 파워포인트</td>
+<td><code>.docx</code> <code>.xlsx</code> <code>.pptx</code> · 매크로가 든 <code>.docm</code> <code>.xlsm</code> <code>.pptm</code></td>
+<td>보기 전용</td>
+<td>원래 앱에서</td>
+</tr>
+<tr>
+<td>HTML</td>
+<td><code>.html</code> <code>.htm</code> <code>.xhtml</code></td>
+<td>보기 전용 (스크립트 실행)</td>
+<td>브라우저 등 다른 앱에서</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>여는 길은 어느 형식이든 같습니다 — <code>⌘O</code>, Finder에서 끌어다 놓기, 위치 버튼(Mac), 파일 버튼(iPhone·iPad), 문서 안의 링크</li>
+<li>문서 안에서 <code>[다른 문서](./다른문서.md)</code> 처럼 걸어 둔 링크도 위 확장자면 한참 안에서 새 탭으로 열립니다</li>
+</ul>
+<h2 id="s3">한글 · 오피스 · HTML 문서</h2>
+<p>한글, 워드, 엑셀, 파워포인트, HTML 문서는 <strong>보기만</strong> 합니다. 고칠 때는 다른 앱으로 넘겨 드립니다.</p>
+<ul>
+<li><strong>원래 앱에서 고치기 (한글 · 오피스)</strong>: 연필 자리의 버튼(<code>⌘/</code>)을 누르세요. Mac에서는 한컴오피스나 Word 같은 원래 앱이 바로 열리고, iPhone · iPad에서는 공유 화면에서 앱을 고릅니다. 같은 파일에 저장하면 한참의 화면도 저절로 바뀝니다</li>
+<li><strong>엑셀</strong>: 머리글 경계를 끌어 열과 행의 크기를 바꾸고, 제목 칸의 버튼으로 필요한 값만 골라 봅니다. 버튼이 없는 시트는 열 머리글(A · B …)을 누르면 나옵니다. 보는 동안만 바뀌고 파일은 그대로입니다</li>
+<li><strong>HTML</strong>: 스크립트까지 실행해 브라우저처럼 보여 주지만, 처음에는 인터넷을 막아 둡니다. 불러올 내용이 있으면 알림이 뜹니다. 믿을 수 있는 문서일 때만 <strong>인터넷 연결 허용</strong>을 누르세요. 허용은 그 탭을 닫을 때까지입니다. 연필 자리의 버튼은 Mac에서는 기본 브라우저로, iPhone · iPad에서는 고른 앱으로 문서를 엽니다</li>
+<li><strong>매크로</strong>: 매크로가 든 문서도 내용은 볼 수 있지만, 매크로는 실행하지 않습니다</li>
+</ul>
+<h3>이런 것은 보이지 않거나 다를 수 있습니다</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>형식</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>한글</td>
+<td>암호가 걸린 문서는 열지 않습니다. 한컴 글꼴은 들어 있지 않아, 기기에 없으면 비슷한 글꼴로 보여 줍니다</td>
+</tr>
+<tr>
+<td>워드 · 엑셀 · 파워포인트</td>
+<td>문서에 넣은 수학 식과 특수 차트, 워드 메모는 보이지 않습니다. 엑셀은 다시 계산하지 않고 파일에 저장된 값을 보여 주며, 저장된 값이 없는 칸은 비어 보입니다. 정렬과 파워포인트 전환 효과 · 발표 화면은 없습니다</td>
+</tr>
+<tr>
+<td>HTML</td>
+<td>문서에 끼워 넣은 지도나 유튜브 창은 인터넷을 허용해도 보이지 않습니다</td>
+</tr>
+<tr>
+<td>옛 오피스 형식</td>
+<td><code>.doc</code> <code>.xls</code> <code>.ppt</code> 는 열지 않습니다</td>
+</tr>
+</tbody></table></div>
+<p>엑셀과 HTML 문서는 PDF로 내보낼 수 없습니다. Mac의 Finder에서 스페이스바로 보는 미리보기도 한글 · 오피스 · HTML 문서에서는 되지 않습니다.</p>
+<h2 id="s4">화면 구성 (Mac)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>위치</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>타이틀 줄</td>
+<td>왼쪽에 문서 상태 문구 · 오른쪽에 버튼 세 묶음 — <strong>이동</strong>(시계: 탭·최근 문서 / 위치: 파인더에서 보기) · <strong>보기</strong>(본문 너비 / 목차 / 보기 전환) · <strong>내보내기·앱</strong>(공유 / 설정)</td>
+</tr>
+<tr>
+<td>탭 줄</td>
+<td>열린 문서들(타입 아이콘 + 이름) · <code>+</code> 새 문서 · 탭이 2개 이상이면 오른쪽에 탭 개수</td>
+</tr>
+<tr>
+<td>상태 표시줄</td>
+<td>편집 중일 때만 — 줄:칸 · 인코딩(클릭해 재해석) · 줄바꿈 형식</td>
+</tr>
+</tbody></table></div>
+<p>탭이 넘치면 좌우로 스크롤됩니다 (트랙패드 가로 제스처, 마우스 휠 모두). 탭을 끌어서 순서를 바꿀 수 있고, 바꾼 순서는 다음에 켤 때도 그대로입니다. 탭을 오른쪽 클릭하면 <strong>이 탭만 남기기 · 왼쪽 탭 닫기 · 오른쪽 탭 닫기</strong>로 여러 탭을 한 번에 닫습니다 (파일은 지워지지 않습니다).</p>
+<h2 id="s5">여러 칸 보기 (Mac · iPad)</h2>
+<p>창 안을 가로·세로로 나눠 문서를 함께 봅니다. <strong>최대 4개</strong>까지 나눌 수 있고, iPad는 화면이 좁으면 덜 나뉩니다. iPad에서는 탭을 칸 가장자리로 끌거나, 탭을 길게 눌러 <strong>오른쪽에 열기 · 아래에 열기</strong>를 고르세요. 키보드를 연결하면 단축키도 같습니다.</p>
+<ul>
+<li><strong>나누기</strong>: 탭을 칸 가장자리로 끌거나, <strong>보기 › 오른쪽으로 나누기</strong>(<code>⌘\</code>) · <strong>아래로 나누기</strong>(<code>⌘⇧\</code>). 같은 방향으로 나누면 같은 폭이 됩니다 (<code>⌘\</code> 세 번 = 4열)</li>
+<li><strong>칸 닫기</strong>: <code>⌘⌥W</code> 또는 칸 머리의 ✕. 탭은 탭 줄에 남습니다</li>
+<li><strong>옮기기</strong>: 칸 위 파일 이름을 끌어 다른 자리로 옮기거나 두 칸의 자리를 바꿉니다</li>
+<li><strong>너비 맞추기</strong>: 분할선을 두 번 누르면 그 줄의 칸이 고르게 됩니다</li>
+<li>단축키와 메뉴는 마지막으로 누른 칸에 적용되고, 나눈 모양은 다시 켜도 그대로입니다</li>
+</ul>
+<h2 id="s6">보기 모드 — <code>⌘/</code></h2>
+<p><strong>프리뷰 → 스플릿 → 편집</strong>을 순환합니다.</p>
+<ul>
+<li><strong>프리뷰</strong>: 렌더된 문서 전면. 마크다운 파일의 기본</li>
+<li><strong>스플릿</strong>: 좌 편집기 / 우 프리뷰. 분할선은 드래그로 조절되고 탭별로 기억됩니다. 양쪽 스크롤은 자동으로 맞춰집니다</li>
+<li><strong>편집</strong>: 편집기 전면. <code>.txt</code> 의 기본</li>
+<li>데이터 문서(<code>.json</code> <code>.xml</code> <code>.yaml</code>)도 Mac에서는 마크다운처럼 스플릿으로 원문과 보기를 나란히 놓습니다 — 아래 &quot;데이터 문서 보기&quot; 참고</li>
+</ul>
+<h2 id="s7">확대·축소</h2>
+<p>어디서나 같은 방법: <strong>트랙패드 핀치</strong> 또는 <strong>⌘+스크롤</strong>.</p>
+<ul>
+<li>프리뷰: 화면 배율 (축소하면 세로로 더 많은 내용이 보입니다)</li>
+<li>편집기: 글자 크기 (10~24pt)</li>
+<li>PDF: 페이지 배율</li>
+<li>이미지·다이어그램 확대 팝업 안에서도 동일</li>
+<li>메뉴 방식: <code>⌘ +</code> / <code>⌘ −</code> / <code>⌘ 0</code> (프리뷰·편집기 각각 기억)</li>
+</ul>
+<h2 id="s8">문법 팔레트 — <code>⌥</code> 길게 누르기 (Mac)</h2>
+<p>편집 중 <code>⌥</code>(옵션)를 누르고 있으면 우하단에 팔레트가 열립니다. 키보드 위치 그대로 배열되어 있고, 누르고 있는 동안 해당 키로 서식을 넣습니다. <strong>모든 서식은 토글</strong> — 같은 키를 다시 누르면 해제됩니다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>키</th>
+<th>기능</th>
+<th>키</th>
+<th>기능</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1~6, 0</td>
+<td>제목 1~6 · 본문</td>
+<td>A</td>
+<td>제목 순환</td>
+</tr>
+<tr>
+<td>S</td>
+<td>굵게 (<code>⌘B</code>)</td>
+<td>D</td>
+<td>기울임 (<code>⌘I</code>)</td>
+</tr>
+<tr>
+<td>F</td>
+<td>취소선</td>
+<td>G</td>
+<td>인라인 코드</td>
+</tr>
+<tr>
+<td>H</td>
+<td>불릿</td>
+<td>J</td>
+<td>번호 목록</td>
+</tr>
+<tr>
+<td>K</td>
+<td>체크박스</td>
+<td>L</td>
+<td>인용</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>링크 (<code>⌘K</code>)</td>
+<td>X</td>
+<td>이미지</td>
+</tr>
+<tr>
+<td>C</td>
+<td>코드블록 (<code>⌘⇧K</code>)</td>
+<td>V</td>
+<td>표</td>
+</tr>
+<tr>
+<td>B</td>
+<td>수평선</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h2 id="s9">주요 단축키</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>단축키</th>
+<th>기능</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>⌘O</code> / <code>⌘N</code> / <code>⌘S</code> / <code>⌘W</code></td>
+<td>열기 / 새 문서 / 저장 / 탭 닫기</td>
+</tr>
+<tr>
+<td><code>⌘/</code></td>
+<td>보기 ⇄ 편집 전환</td>
+</tr>
+<tr>
+<td><code>⌘F</code></td>
+<td>찾기 (프리뷰·편집기 각각)</td>
+</tr>
+<tr>
+<td><code>⌘⇧T</code></td>
+<td>목차 패널</td>
+</tr>
+<tr>
+<td><code>⌘1~9</code></td>
+<td>n번째 탭으로</td>
+</tr>
+<tr>
+<td><code>⌘⇧[</code> / <code>⌘⇧]</code></td>
+<td>이전 / 다음 탭</td>
+</tr>
+<tr>
+<td><code>⌘B</code> / <code>⌘I</code> / <code>⌘K</code> / <code>⌘⇧K</code></td>
+<td>굵게 / 기울임 / 링크 / 코드블록 (편집 중)</td>
+</tr>
+<tr>
+<td><code>⌘\</code> / <code>⌘⇧\</code> / <code>⌘⌥W</code></td>
+<td>오른쪽으로 나누기 / 아래로 나누기 / 칸 닫기 (Mac)</td>
+</tr>
+<tr>
+<td><code>⌘,</code></td>
+<td>설정</td>
+</tr>
+</tbody></table></div>
+<h2 id="s10">프리뷰 기능</h2>
+<ul>
+<li><strong>글꼴 빠르게 바꾸기</strong>: 툴바의 &quot;가가&quot; 버튼을 누르면 본문과 제목 글꼴(명조·고딕), 테마(자동·라이트·다크)를 바로 바꿀 수 있습니다. 설정 › 프리뷰의 값과 같아서, 한 번 바꾸면 모든 문서에 적용되고 다음에 열 때도 유지됩니다.</li>
+<li><strong>목차</strong>: <code>⌘⇧T</code> 또는 목차 아이콘 — 왼편 패널, 폭 드래그 조절. 항목 클릭으로 이동</li>
+<li><strong>본문 너비</strong>: 전체 / 넓게 / 보통 / 좁게. 고른 너비가 곧 종이 폭입니다</li>
+<li><strong>문서 정보 쪽지</strong>: 문서 맨 위에 적어 둔 정보(frontmatter)는 종이 위 쪽지로 보여 줍니다. 날짜가 있으면 둥근 소인이 찍힙니다</li>
+<li><strong>이미지·다이어그램 확대</strong>: 클릭하면 팝업으로 커집니다. 드래그 = 이동, 핀치·⌘+스크롤 = 확대, 더블클릭 = 맞춤⇄100%, <code>Esc</code> = 닫기. 다른 탭으로 옮기면 저절로 닫힙니다</li>
+<li><strong>문서 간 링크</strong>: <code>[문서](./다른문서.md)</code> 클릭 → 새 탭으로 열림 (<code>문서.md#섹션</code> 은 해당 제목으로 이동). 웹 링크는 브라우저로</li>
+<li><strong>Mermaid 다이어그램·수식(KaTeX)</strong> 지원</li>
+</ul>
+<h2 id="s11">편집 기능</h2>
+<ul>
+<li>한글·일본어·중국어 입력(IME) 완전 지원 — 조합 중 서식이 개입하지 않습니다</li>
+<li>마크다운 구문 강조, 줄 번호, 현재 줄 강조</li>
+<li>저장은 <strong>바이트 보존</strong> — 인코딩·BOM·줄바꿈이 원본 그대로 유지됩니다</li>
+<li>인코딩이 깨져 보이면 상태 표시줄의 인코딩을 클릭해 다른 인코딩으로 재해석</li>
+</ul>
+<h2 id="s12">파일 관리</h2>
+<ul>
+<li><strong>외부 변경 감지</strong>: 다른 앱이 열린 파일을 바꾸면 자동으로 다시 읽습니다. 편집 중이었다면 먼저 물어봅니다</li>
+<li><strong>세션 복원</strong>: 앱을 껐다 켜면 탭·보기 모드·스크롤 위치까지 그대로</li>
+<li><strong>닫은 창 다시 열기 (Mac)</strong>: 빨간 버튼으로 창을 닫았다면 메뉴 막대의 <strong>윈도우 › 한참</strong>으로 다시 엽니다</li>
+<li><strong>저장하지 않은 편집 보관</strong>: 파일을 고치다가 저장하기 전에 앱이 꺼져도, 다시 켜면 고치던 내용이 ● 표시와 함께 되살아납니다. 고친 탭을 닫을 때는 먼저 물어봅니다</li>
+<li><strong>이미지 폴더 허용</strong>: 문서의 이미지가 안 보이면 그림 자리에 뜬 상자나 위쪽 안내 줄의 &quot;폴더 허용&quot;을 눌러 접근을 허용하세요 (macOS 보안 규칙)</li>
+</ul>
+<h2 id="s13">PDF</h2>
+<ul>
+<li>PDF 파일은 뷰어로 열립니다 (페이지 위치 기억)</li>
+<li><strong>페이지 목록</strong>: 목차 버튼을 누르면 쪽 썸네일 목록이 열립니다. 맥·아이패드는 왼쪽 패널, 아이폰은 아래에서 올라오는 시트입니다</li>
+<li><strong>마크다운 → PDF 내보내기</strong>: 파일 메뉴 → PDF로 내보내기. 저장 창에서 <strong>형식</strong>(연속 한 장 / A4 페이지) · <strong>배율</strong> · <strong>넓은 표·다이어그램 너비 맞춤</strong>을 고를 수 있습니다</li>
+</ul>
+<h2 id="s14">설정 (<code>⌘,</code>)</h2>
+<ul>
+<li><strong>일반</strong>: 테마(자동/라이트/다크) · 언어(한국어/영어/일본어/중국어, 재시작 적용) · 외부 변경 감지 · 기본 앱 · 자동으로 업데이트 확인 · <strong>업데이트 자동 설치</strong>(홈페이지에서 받은 Mac 무료 버전만 — 켜 두면 한참을 끌 때 설치하고, 다음에 켤 때 바뀐 내용을 보여 줍니다)<ul>
+<li>기본 앱 — 한참이 이미 기본 앱인 형식은 버튼 대신 <strong>&quot;기본 앱으로 설정됨&quot;</strong> 이 보입니다</li>
+</ul>
+</li>
+<li><strong>프리뷰</strong>: 본문 너비 · 본문 계열(세리프/산세리프) · 제목 계열 · 글자 크기 · <strong>데이터 문서 보기</strong>(원문/트리/목록)</li>
+<li><strong>편집기</strong>: 고정폭 폰트 · 글자 크기</li>
+</ul>
+<h2 id="s15">데이터 문서 보기 (JSON · XML · YAML)</h2>
+<p>데이터 문서는 프리뷰에서 <strong>접고 펴며</strong> 읽습니다. 보는 방식은 <strong>설정 › 프리뷰 › 데이터 문서 보기</strong>에서 고릅니다. 문서를 연 채로 바꾸면 그 자리에서 다시 그려집니다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>방식</th>
+<th>모양</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>원문</strong> (기본)</td>
+<td>파일에 적힌 그대로 보고, 괄호 단위로 접습니다. VS Code 같은 편집기와 같은 모양입니다. 접힌 줄은 <code>{ … },</code> 로 보입니다</td>
+</tr>
+<tr>
+<td><strong>트리</strong></td>
+<td>따옴표와 괄호를 빼고 이름과 값만 보여 줍니다. 접힌 줄 옆 작은 숫자는 그 안에 든 개수입니다. 같은 모양의 항목이 줄지어 있으면 <strong>표</strong>로 정리하고, 200행씩 보여 주며 &quot;나머지 N행 더 보기&quot;로 이어 봅니다</td>
+</tr>
+<tr>
+<td><strong>목록</strong></td>
+<td>키 · 형식 · 값을 세 칸으로 나눠 보여 줍니다. Xcode 속성 목록과 같은 모양입니다</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>YAML</strong> 은 원문으로만 보이며 <strong>들여쓰기 단위로</strong> 접힙니다. 트리·목록 보기는 업데이트로 추가될 예정입니다</li>
+<li>큰 파일(노드 1,000개 초과)은 <strong>2단계까지만</strong> 펼친 채로 시작합니다</li>
+<li>확대·축소, 찾기, PDF 내보내기, 테마, 본문 너비가 마크다운과 똑같이 듣습니다</li>
+<li><strong>접힌 줄 안의 글자는 찾기에 걸리지 않습니다</strong> — 화면에 없는 글자이기 때문입니다. 먼저 펼친 뒤 찾으세요</li>
+<li>프리뷰에서는 값을 고칠 수 없습니다. 고치려면 <code>⌘/</code> 로 편집 모드로 넘어가세요 — 거기서 고치고 <code>⌘S</code> 로 저장합니다</li>
+</ul>
+<h2 id="s16">고양이</h2>
+<p>문서를 종이처럼 펼쳐 두면 고양이가 올라와 잡니다.</p>
+<ul>
+<li><strong>탭 위 고양이 (Mac · iPad)</strong>: 보고 있는 문서의 탭 위에서 잡니다. <strong>설정 › 일반 › 탭 위 고양이</strong>에서 끕니다</li>
+<li><strong>같이 놀기</strong>: Mac에서는 문서 위에서 포인터를 움직이면 깨어나 쫓아옵니다. iPhone · iPad에서는 문서를 열고 조금 있으면 찾아옵니다. 시작 화면의 고양이와 iPad의 탭 위 고양이는 눌러서 깨울 수 있습니다. 고양이 밑의 글과 링크는 그대로 눌립니다</li>
+<li><strong>조용히 읽고 싶을 때</strong>: 설정에서 <strong>같이 놀기</strong>를 끄세요. 고양이는 문서로 내려오지 않습니다</li>
+<li><strong>고양이 바꾸기</strong>: 설정의 <strong>고양이</strong>에서 점박이 코숏 · 러시안블루 · 삼색이 중에 고릅니다. 앱 아이콘도 함께 바뀝니다</li>
+</ul>
+<h2 id="s17">iPad · iPhone</h2>
+<ul>
+<li><strong>파일 열기</strong>: 파일 버튼을 눌러 파일 앱에 있는 문서를 고릅니다. 문서는 제자리에서 열리고, 고친 내용은 원본에 저장됩니다</li>
+<li><strong>새 문서</strong>: <code>+</code> 버튼을 누르면 빈 문서가 바로 열립니다. 연필 버튼은 지금 보는 문서를 고칠 때 씁니다</li>
+<li><strong>공유로 받은 문서</strong>: 메일·메신저에서 공유로 받은 파일도 바로 고칠 수 있습니다. 저장을 누르면 저장할 자리를 고르고, 받은 파일은 그대로 남습니다</li>
+<li><strong>문법 팔레트</strong>: 편집 화면 오른쪽 아래의 버튼으로 엽니다</li>
+<li><strong>분할 보기 (아이패드)</strong>: 편집기와 프리뷰를 나란히 놓고, 가운데 분할선을 끌어 너비를 조절합니다. 양쪽 스크롤은 함께 움직입니다</li>
+<li><strong>목차 (아이폰)</strong>: 오른쪽 아래, 파일 열기 버튼 위에 있습니다</li>
+<li><strong>찾기 · 바꾸기</strong>: 아이패드는 메뉴 막대에서 씁니다</li>
+<li><strong>확대 · 축소</strong>: 두 손가락으로 벌리고 오므립니다</li>
+</ul>
+<h2 id="s18">오픈소스와 고지</h2>
+<p>한글 문서는 rhwp, 오피스 문서는 Silurus OOXML을 써서 보여 줍니다. 한참에 들어 있는 오픈소스의 전체 목록과 라이선스는 앱 안의 한참 정보에서 볼 수 있습니다.</p>
+<p>본 제품은 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.</p>
+</article></main>
+<footer><div class="wrap"><p><a href="../help/" lang="ko">한국어</a><a href="../en/help/" lang="en">English</a><a href="../ja/help/" lang="ja">日本語</a><a href="../zh/help/" lang="zh-Hans">简体中文</a></p><p>© 2026 풋참외</p></div></footer></body></html>

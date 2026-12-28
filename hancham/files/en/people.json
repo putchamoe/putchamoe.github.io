@@ -1,0 +1,13 @@
+{
+  "event": "Winter Night Book Talk",
+  "date": "2027-01-23",
+  "seats": 20,
+  "signups": [
+    { "no": 1, "name": "Guest A", "people": 2, "tea": "barley", "confirmed": true },
+    { "no": 2, "name": "Guest B", "people": 1, "tea": "yuzu", "confirmed": true },
+    { "no": 3, "name": "Guest C", "people": 3, "tea": "barley", "confirmed": false },
+    { "no": 4, "name": "Guest D", "people": 1, "tea": "black", "confirmed": true }
+  ],
+  "place": { "name": "Corner Bookshop", "floor": 1, "parking": false },
+  "note": null
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>Hancham — 像摊开纸张一样读文档</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="在 Mac、iPad 和 iPhone 上用一个应用打开 Markdown、Word、Excel、PowerPoint、Hangul 和 PDF。在本页就能试玩演示。">
+<meta name="theme-color" content="#FDA94C">
+<link rel="alternate" hreflang="ko" href="https://putchamoe.com/hancham/"><link rel="alternate" hreflang="en" href="https://putchamoe.com/hancham/en/"><link rel="alternate" hreflang="ja" href="https://putchamoe.com/hancham/ja/"><link rel="alternate" hreflang="zh-Hans" href="https://putchamoe.com/hancham/zh/"><link rel="alternate" hreflang="x-default" href="https://putchamoe.com/hancham/en/"><link rel="canonical" href="https://putchamoe.com/hancham/zh/">
+<meta property="og:type" content="website"><meta property="og:title" content="Hancham — 像摊开纸张一样读文档"><meta property="og:description" content="在 Mac、iPad 和 iPhone 上用一个应用打开 Markdown、Word、Excel、PowerPoint、Hangul 和 PDF。在本页就能试玩演示。"><meta property="og:url" content="https://putchamoe.com/hancham/zh/"><meta property="og:image" content="https://putchamoe.com/hancham/img/og-zh.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon-Spotted.png"><link rel="apple-touch-icon" href="../img/icon-Spotted.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../demo/paper.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#top"><img src="../img/icon-Spotted.png" alt="">HANCHAM</a>
+  <nav aria-label="页面"><a href="#what">这是什么</a><a href="#read">阅读</a><a href="#edit">编辑</a><a href="#files">支持的文件</a><a href="#get">下载</a></nav>
+  <details class="lang"><summary>简体中文</summary><div><a href="../" lang="ko">한국어</a><a href="../en/" lang="en">English</a><a href="../ja/" lang="ja">日本語</a><a href="../zh/" lang="zh-Hans" aria-current="true">简体中文</a></div></details><a class="btn small" href="#get">下载</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>任何文档<br>都像纸一样摊开</h1>
+    <div class="lead">
+      <p>Hancham 是用来读文档的应用。Markdown、Word、Excel、PowerPoint、Hangul，还有 PDF，<b>双击就能打开</b>，文本还可以当场修改。</p>
+      <p class="cta"><a class="btn" data-dl href="https://github.com/putchamoe/hannun-releases/releases/latest">免费下载 Mac 版</a><a class="btn line" href="#app">先在下面试试</a></p>
+      <p class="fine"><span data-ver>macOS 26 或更高版本 · Apple 芯片</span><span>iPhone 和 iPad 版即将登陆 App Store</span></p>
+    </div>
+  </div>
+
+  <div class="try wrap" id="app">
+    <div class="pick" role="group" aria-label="打开示例文档">
+      <p><b>点一份文档试试。</b>这是下载前可以先玩玩的演示，Markdown 还能在这里直接修改。</p>
+      <div class="deck" id="deck"></div>
+    </div>
+    <div class="cast">
+      <div class="shade" aria-hidden="true"></div>
+      <div class="app" id="win" aria-label="试用 Hancham">
+        <div class="bar">
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="title" data-r="title"></div><div class="state" data-r="state"></div>
+          <div class="tools">
+            <div class="set"><button type="button" data-r="open" title="打开我的文件" aria-label="打开我的文件"><svg viewBox="0 0 20 20"><path d="M2.5 15.5v-11h5l2 2h8v9z"/></svg></button></div>
+            <div class="set">
+              <button type="button" data-r="width" class="wide" title="正文宽度" aria-label="正文宽度"><svg viewBox="0 0 20 20"><path d="M2 10h16M5 7l-3 3 3 3M15 7l3 3-3 3"/></svg></button>
+              <button type="button" data-r="type" title="字体与外观" aria-label="字体与外观"><b class="ga">文<small>文</small></b></button>
+              <button type="button" data-r="toc" title="目录" aria-label="目录"><svg viewBox="0 0 20 20"><path d="M3 5h2M8 5h9M5 10h2M10 10h7M5 15h2M10 15h7"/></svg></button>
+              <button type="button" data-r="pen" title="编辑 (⌘/)" aria-label="编辑"><svg viewBox="0 0 20 20"><path d="M3 17l1-4L14 3l3 3L7 16z"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" data-r="tabs"><span class="count" data-r="count" hidden></span></div>
+        <div class="body">
+          <aside class="side" data-r="side" hidden></aside>
+          <div class="editor" data-r="editor" hidden><div class="sheet" data-r="edit"><div class="code"><pre data-r="hl" aria-hidden="true"></pre><textarea data-r="ta" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="编辑文档"></textarea></div></div><p class="status"><span data-r="pos">1:1</span><span>UTF-8</span></p></div>
+          <div class="stage" data-r="stage"><div class="paper" data-r="paper" hidden><article class="hn-content" data-r="article"></article></div><div class="sheets" data-r="sheets" hidden></div><iframe class="view" data-r="html" sandbox="allow-scripts" title="HTML 文档" hidden></iframe></div>
+          <div class="wait" data-r="wait"><b>正在打开…</b></div>
+          <div class="note" data-r="note" role="status" hidden></div>
+        </div>
+        <div class="pop" data-r="widths" hidden><h5>正文宽度</h5><p><button data-set="width" data-v="narrow">窄</button><button data-set="width" data-v="medium">中等</button><button data-set="width" data-v="wide">宽</button><button data-set="width" data-v="full">全宽</button></p></div>
+        <div class="pop" data-r="types" hidden><h5>标题</h5><p><button data-set="head" data-v="serif">宋体</button><button data-set="head" data-v="sans">黑体</button></p><h5>正文</h5><p><button data-set="body" data-v="serif">宋体</button><button data-set="body" data-v="sans">黑体</button></p><h5>外观</h5><p><button data-set="theme" data-v="light">浅色</button><button data-set="theme" data-v="dark">深色</button></p></div>
+        <input type="file" data-r="file" multiple hidden>
+        <div class="dropmsg" aria-hidden="true">拖到这里即可打开</div>
+      </div>
+    </div>
+    <p class="under">Word、Excel、PowerPoint 和 Hangul 示例是 Hancham 显示效果的图片。你自己的文件只能打开 Markdown、文本、JSON 和 HTML，并且不会离开这个浏览器。示例中的书店和活动都是虚构的。</p>
+  </div>
+</section>
+
+<section class="what" id="what">
+  <div class="wrap">
+    <h2>收到文件，<br>不必先找软件</h2>
+    <div class="cut" id="cut" style="--x:46%">
+      <pre class="raw" aria-hidden="true"># 本周小结
+
+只**简短**记下会上定好的事。细节留在各自的文档里，这里只写谁在什么时候之前做什么。
+
+| 事项 | 负责 | 时间 |
+|:--|:--|:--|
+| 修改说明 | 设计 | 星期三 |
+| 借椅子 | 运营 | 星期四 |
+
+- [x] 定日期
+- [ ] ~~星期三~~ **星期四**发短信
+
+&gt; 不清楚的都记到 `问题.md`</pre>
+      <div class="made"><h3>本周小结</h3><p>只<b>简短</b>记下会上定好的事。细节留在各自的文档里，这里只写谁在什么时候之前做什么。</p><table><tr><th>事项<th>负责<th>时间<tr><td>修改说明<td>设计<td>星期三<tr><td>借椅子<td>运营<td>星期四</table><p class="ck"><i class="on">✓</i>定日期</p><p class="ck"><i></i><span><s>星期三</s> <b>星期四</b>发短信</span></p><blockquote>不清楚的都记到 <code>问题.md</code></blockquote></div>
+      <input type="range" min="4" max="96" value="46" aria-label="对比原文与 Hancham 的显示效果">
+      <span class="tag l">直接打开</span><span class="tag r">用 Hancham 打开</span>
+    </div>
+    <ol class="why">
+      <li><h3>满是符号的 .md 文件</h3><p>AI 给的回答和项目文档大多是 Markdown。用记事本打开，满眼都是 <code>#</code> 和 <code>**</code>；用 Hancham 打开，标题就是标题，表格就是表格。</p></li>
+      <li><h3>只需要看一眼的 Office 和 Hangul 文档</h3><p>只为看一页申请表，不必启动庞大的软件。用 Hancham 看，需要修改时，按一下就能打开原来的应用。</p></li>
+      <li><h3>散落各处的窗口</h3><p>格式不同，也都收在同一个窗口的标签页里。在 Mac 和 iPad 上还能分栏，最多并排看四份。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="read" id="read">
+  <div class="wrap two">
+    <div><h2>读得再久<br>也舒服</h2><p>桌上只有一张纸。阅读用不到的东西，全都收走了。</p>
+    <ul class="list"><li><b>纸张宽度</b>四种宽度，挑看着最舒服的。</li><li><b>字体</b>标题和正文可以分别选宋体或黑体。</li><li><b>目录与页面列表</b>长文档可以把目录摊在一旁，想看哪里点哪里。</li><li><b>公式 · 图 · 代码</b>公式和流程图都能画出来，图片点一下就放大。</li><li><b>深色模式</b>纸张也一起变暗。</li></ul></div>
+    <figure class="shot" data-shot="mac-dark" data-alt="Mac 上深色模式的 Hancham"></figure>
+  </div>
+</section>
+
+<section class="edit" id="edit">
+  <div class="wrap">
+    <h2>边读边改</h2>
+    <p class="sub">看到错字，按 <kbd>⌘</kbd> <kbd>/</kbd>。在左边修改，右边的纸马上跟着变。再按一次就回到阅读画面。</p>
+    <figure class="shot" data-shot="mac-split" data-alt="左边修改原文、右边查看效果的画面"></figure>
+    <div class="cols"><p><b>只变你改的字</b>保存时编码和换行格式保持原样。多人共用的文档，也只有改过的那几行不同。</p><p><b>白纸随手就来</b>新建文稿不问名字，直接打开。没保存就关掉，下次打开还在。</p><p><b>在别的应用里改了也没关系</b>文件一变就会自动重新读取。如果你正在编辑，会先问保留哪一份。</p></div>
+    <button class="btn" type="button" id="tryEdit">在上面的窗口里改改看</button>
+  </div>
+</section>
+
+<section class="files" id="files">
+  <div class="wrap">
+    <h2>能打开的文档</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>文档<th>扩展名<th>查看<th>编辑</thead>
+      <tbody>
+      <tr><th>Markdown<td>.md .markdown<td>○<td>○
+      <tr><th>文本<td>.txt<td>○<td>○
+      <tr><th>数据<td>.json .xml .yaml<td>○<td>○
+      <tr><th>PDF<td>.pdf<td>○<td>—
+      <tr><th>Hangul<td>.hwp .hwpx<td>○<td>在原应用中
+      <tr><th>Word<td>.docx .docm<td>○<td>在原应用中
+      <tr><th>Excel<td>.xlsx .xlsm<td>○<td>在原应用中
+      <tr><th>PowerPoint<td>.pptx .pptm<td>○<td>在原应用中
+      <tr><th>HTML<td>.html .htm .xhtml<td>○<td>在原应用中
+    </table></div>
+    <div class="pair"><figure class="shot" data-shot="mac-hwpx" data-alt="打开 Hangul 申请表的 Hancham"></figure><figure class="shot" data-shot="mac-xlsx" data-alt="在 Hancham 中筛选 Excel 表格"></figure></div>
+    <details><summary>使用前请了解</summary><ul>
+      <li>不支持旧格式 .doc、.xls、.ppt，也打不开有密码的 Hangul 文档。</li>
+      <li>不含 Hancom 字体。设备上有就使用，没有则用相近的字体显示。</li>
+      <li>Office 文档中的公式、部分图表和 Word 批注不会显示，也没有 PowerPoint 的切换效果和演示视图。</li>
+      <li>不会运行宏。会提示文档含有宏，只显示内容。</li>
+      <li>HTML 会在断网状态下打开。需要时可以只为那份文档放行。</li></ul></details>
+  </div>
+</section>
+
+<section class="devices" id="devices">
+  <div class="wrap">
+    <h2>在桌上，也在手里</h2>
+    <p class="sub">这是应用的真实画面（韩语界面）。在 Mac 上双击打开；在 iPhone 和 iPad 上，从“文件”App 或共享按钮打开。</p>
+    <div class="trio"><figure class="shot pad" data-shot="mac-panes" data-alt="Mac 上并排打开 Markdown 和 Hangul 文档的 Hancham"></figure><figure class="shot pad half" data-shot="ipad-toc" data-alt="iPad 上带目录阅读的 Hancham"></figure><figure class="shot pad half" data-shot="ipad-split" data-alt="iPad 上原文与预览并排编辑的 Hancham"></figure><figure class="shot phone" data-shot="iphone-md" data-alt="iPhone 上阅读 Markdown 的 Hancham"></figure><figure class="shot phone" data-shot="iphone-hwpx" data-alt="iPhone 上阅读 Hangul 文档的 Hancham"></figure><figure class="shot phone" data-shot="iphone-edit" data-alt="iPhone 上编辑文档的 Hancham"></figure><figure class="shot phone" data-shot="iphone-home" data-alt="显示最近文档的 iPhone 首屏"></figure></div>
+  </div>
+</section>
+
+<section class="name">
+  <div class="wrap">
+    <div class="icons"><img src="../img/icon-Spotted.png" alt="斑点韩国短毛猫"><img src="../img/icon-RussianBlue.png" alt="俄罗斯蓝猫"><img src="../img/icon-Calico.png" alt="三花猫"></div>
+    <blockquote>把纸摊开，猫就会爬上来，睡上好一阵子。<br>这“好一阵子”，韩语叫 hancham。<br>愿你也能这样把文档摊开，<br>舒舒服服读上好一阵子。</blockquote>
+    <p>睡在标签页上的猫有三只可选，应用图标也会跟着换。不想要的话可以关掉。</p>
+  </div>
+</section>
+
+<section class="safe">
+  <div class="wrap two"><h2>文档不会<br>离开<br>你的设备</h2><div><p>没有账号，不用登录，也没有广告。你打开了什么文档，连我也无从知道。所有文档都在设备上打开。</p><p>只有两种情况会联网：Mac 版检查新版本时，以及你为某份 HTML 文档放行时。检查新版本可以在设置中关闭。</p><p><a href="privacy/">隐私政策</a></p></div></div>
+</section>
+
+<section class="get" id="get">
+  <div class="wrap">
+    <h2>下载</h2>
+    <div class="ways">
+      <article><h3>官网</h3><p class="price">免费</p><p>Mac 版，功能齐全，有新版本时应用会提醒你。</p><a class="btn" data-dl href="https://github.com/putchamoe/hannun-releases/releases/latest">下载 .dmg</a></article>
+      <article><h3>App Store</h3><p class="price">付费 · 即将上架</p><p>一次购买，Mac、iPad、iPhone 都能用，支持家人共享。Mac 版功能与官网版相同。</p><span class="btn off">正在准备</span></article>
+    </div>
+    <p class="fine"><span>macOS 26、iOS 26、iPadOS 26 或更高版本</span><span>Mac 需要 Apple 芯片（M1 或更新）</span><span>한국어 · English · 日本語 · 简体中文</span></p>
+    <div class="faq">
+      <details><summary>我一直在用 Hannun，Hancham 是另一个应用吗？</summary><p>是同一个应用，换了名字和外观，能打开的文档也更多了。更新 Hannun 后就会变成 Hancham，设置和打开的文档都保持不变。</p></details>
+      <details><summary>怎样让双击时用 Hancham 打开？</summary><p>在 设置 › 通用 › 默认应用 中按格式分别选择。可以只用 Hancham 打开 Markdown，PDF 仍用原来的应用。只有 HTML 需要在访达中设置，点按同一处的“设置方法…”即可查看步骤。</p></details>
+      <details><summary>没有网络也能用吗？</summary><p>可以。公式、流程图和字体都内置在应用里。</p></details>
+      <details><summary>文档里的图片不显示</summary><p>请允许访问文档所在的文件夹，只需一次。点按图片位置就会弹出授权窗口。来自网络地址的图片不会加载。</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><p><a href="help/">帮助</a><a href="support/">支持</a><a href="privacy/">隐私政策</a></p><p>本产品参考 Hancom Inc. 公开的 Hangul 文档文件（.hwp）公开文档开发而成。</p><p>© 2026 <a href="https://putchamoe.com/">Putchamoe</a></p></div></footer>
+<script type="module" src="../page.js"></script>
+</body>
+</html>

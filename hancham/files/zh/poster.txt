@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>冬夜读书会</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#10243b;color:#f6e7c8;font-family:"PingFang SC",sans-serif;display:grid;place-items:center;overflow:hidden}
+main{position:relative;width:min(100%,640px);padding:9vh 8vw;text-align:center}h1{font:700 clamp(44px,11vw,92px)/1.05 "Songti SC",serif;margin:.2em 0}p{font-size:18px;line-height:1.7;margin:0}
+.lamp{width:150px;height:150px;border-radius:50%;margin:auto;background:radial-gradient(circle,#fff3cf 0 18%,#ffc65c 34%,#ffc65c00 70%);animation:g 4s ease-in-out infinite alternate}@keyframes g{to{transform:scale(1.18)}}
+i{position:fixed;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:s linear infinite}@keyframes s{to{transform:translate(40px,110vh)}}button{margin-top:28px;font:600 16px/1 inherit;padding:15px 24px;border:0;border-radius:99px;background:#f6e7c8;color:#10243b;font-family:inherit}</style>
+<main><div class="lamp"></div><h1>冬夜<br>读书会</h1><p>1月23日 星期六 晚上7点<br>街角书店一楼，二十个座位</p><button onclick="let n=+this.dataset.n||20;n=Math.max(0,n-1);this.dataset.n=n;this.textContent='还剩'+n+'个座位'">占一个座位试试</button></main>
+<script>for(let k=0;k<46;k++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*15}s;scale:${.4+Math.random()}`;document.body.append(e)}</script></html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hancham — Read any document like paper on your desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="One app for Markdown, Word, Excel, PowerPoint, Hangul and PDF on Mac, iPad and iPhone. Try a demo right on this page.">
+<meta name="theme-color" content="#FDA94C">
+<link rel="alternate" hreflang="ko" href="https://putchamoe.com/hancham/"><link rel="alternate" hreflang="en" href="https://putchamoe.com/hancham/en/"><link rel="alternate" hreflang="ja" href="https://putchamoe.com/hancham/ja/"><link rel="alternate" hreflang="zh-Hans" href="https://putchamoe.com/hancham/zh/"><link rel="alternate" hreflang="x-default" href="https://putchamoe.com/hancham/en/"><link rel="canonical" href="https://putchamoe.com/hancham/en/">
+<meta property="og:type" content="website"><meta property="og:title" content="Hancham — Read any document like paper on your desk"><meta property="og:description" content="One app for Markdown, Word, Excel, PowerPoint, Hangul and PDF on Mac, iPad and iPhone. Try a demo right on this page."><meta property="og:url" content="https://putchamoe.com/hancham/en/"><meta property="og:image" content="https://putchamoe.com/hancham/img/og-en.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon-Spotted.png"><link rel="apple-touch-icon" href="../img/icon-Spotted.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../demo/paper.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#top"><img src="../img/icon-Spotted.png" alt="">HANCHAM</a>
+  <nav aria-label="Page"><a href="#what">What it is</a><a href="#read">Reading</a><a href="#edit">Editing</a><a href="#files">Files</a><a href="#get">Download</a></nav>
+  <details class="lang"><summary>English</summary><div><a href="../" lang="ko">한국어</a><a href="../en/" lang="en" aria-current="true">English</a><a href="../ja/" lang="ja">日本語</a><a href="../zh/" lang="zh-Hans">简体中文</a></div></details><a class="btn small" href="#get">Download</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>Any document,<br>open like paper</h1>
+    <div class="lead">
+      <p>Hancham is an app for reading documents. Markdown, Word, Excel, PowerPoint, Hangul, even PDF: <b>double-click and it’s open</b>. Text files you can edit right there.</p>
+      <p class="cta"><a class="btn" data-dl href="https://github.com/putchamoe/hannun-releases/releases/latest">Download free for Mac</a><a class="btn line" href="#app">Try it below first</a></p>
+      <p class="fine"><span data-ver>macOS 26 or later · Apple silicon</span><span>iPhone and iPad: coming to the App Store</span></p>
+    </div>
+  </div>
+
+  <div class="try wrap" id="app">
+    <div class="pick" role="group" aria-label="Open a sample document">
+      <p><b>Click a document.</b> This is a demo to play with before you download. You can even edit the Markdown one here.</p>
+      <div class="deck" id="deck"></div>
+    </div>
+    <div class="cast">
+      <div class="shade" aria-hidden="true"></div>
+      <div class="app" id="win" aria-label="Try Hancham">
+        <div class="bar">
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="title" data-r="title"></div><div class="state" data-r="state"></div>
+          <div class="tools">
+            <div class="set"><button type="button" data-r="open" title="Open my file" aria-label="Open my file"><svg viewBox="0 0 20 20"><path d="M2.5 15.5v-11h5l2 2h8v9z"/></svg></button></div>
+            <div class="set">
+              <button type="button" data-r="width" class="wide" title="Content width" aria-label="Content width"><svg viewBox="0 0 20 20"><path d="M2 10h16M5 7l-3 3 3 3M15 7l3 3-3 3"/></svg></button>
+              <button type="button" data-r="type" title="Fonts and appearance" aria-label="Fonts and appearance"><b class="ga">A<small>a</small></b></button>
+              <button type="button" data-r="toc" title="Table of contents" aria-label="Table of contents"><svg viewBox="0 0 20 20"><path d="M3 5h2M8 5h9M5 10h2M10 10h7M5 15h2M10 15h7"/></svg></button>
+              <button type="button" data-r="pen" title="Edit (⌘/)" aria-label="Edit"><svg viewBox="0 0 20 20"><path d="M3 17l1-4L14 3l3 3L7 16z"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" data-r="tabs"><span class="count" data-r="count" hidden></span></div>
+        <div class="body">
+          <aside class="side" data-r="side" hidden></aside>
+          <div class="editor" data-r="editor" hidden><div class="sheet" data-r="edit"><div class="code"><pre data-r="hl" aria-hidden="true"></pre><textarea data-r="ta" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Edit document"></textarea></div></div><p class="status"><span data-r="pos">1:1</span><span>UTF-8</span></p></div>
+          <div class="stage" data-r="stage"><div class="paper" data-r="paper" hidden><article class="hn-content" data-r="article"></article></div><div class="sheets" data-r="sheets" hidden></div><iframe class="view" data-r="html" sandbox="allow-scripts" title="HTML document" hidden></iframe></div>
+          <div class="wait" data-r="wait"><b>Opening…</b></div>
+          <div class="note" data-r="note" role="status" hidden></div>
+        </div>
+        <div class="pop" data-r="widths" hidden><h5>Content width</h5><p><button data-set="width" data-v="narrow">Narrow</button><button data-set="width" data-v="medium">Medium</button><button data-set="width" data-v="wide">Wide</button><button data-set="width" data-v="full">Full</button></p></div>
+        <div class="pop" data-r="types" hidden><h5>Headings</h5><p><button data-set="head" data-v="serif">Serif</button><button data-set="head" data-v="sans">Sans-serif</button></p><h5>Body</h5><p><button data-set="body" data-v="serif">Serif</button><button data-set="body" data-v="sans">Sans-serif</button></p><h5>Appearance</h5><p><button data-set="theme" data-v="light">Light</button><button data-set="theme" data-v="dark">Dark</button></p></div>
+        <input type="file" data-r="file" multiple hidden>
+        <div class="dropmsg" aria-hidden="true">Drop it here to open</div>
+      </div>
+    </div>
+    <p class="under">The Word, Excel, PowerPoint and Hangul samples are pictures of how Hancham shows them. Of your own files, the demo opens Markdown, text, JSON and HTML, and nothing leaves this browser. The bookshop and event are made up.</p>
+  </div>
+</section>
+
+<section class="what" id="what">
+  <div class="wrap">
+    <h2>Got a file?<br>Don’t go hunting for a program</h2>
+    <div class="cut" id="cut" style="--x:46%">
+      <pre class="raw" aria-hidden="true"># This week
+
+Only what we decided, kept **short**. The details stay in each person’s own notes; this page just says who does what, and by when.
+
+| Task | Who | When |
+|:--|:--|:--|
+| Fix the leaflet | Design | Wednesday |
+| Borrow chairs | Events | Thursday |
+
+- [x] Pick a date
+- [ ] Send texts on ~~Wednesday~~ **Thursday**
+
+&gt; Put open questions in `questions.md`</pre>
+      <div class="made"><h3>This week</h3><p>Only what we decided, kept <b>short</b>. The details stay in each person’s own notes; this page just says who does what, and by when.</p><table><tr><th>Task<th>Who<th>When<tr><td>Fix the leaflet<td>Design<td>Wednesday<tr><td>Borrow chairs<td>Events<td>Thursday</table><p class="ck"><i class="on">✓</i>Pick a date</p><p class="ck"><i></i><span>Send texts on <s>Wednesday</s> <b>Thursday</b></span></p><blockquote>Put open questions in <code>questions.md</code></blockquote></div>
+      <input type="range" min="4" max="96" value="46" aria-label="Compare the raw file with how Hancham shows it">
+      <span class="tag l">Opened as is</span><span class="tag r">Opened in Hancham</span>
+    </div>
+    <ol class="why">
+      <li><h3>.md files full of symbols</h3><p>Answers from AI and most project docs come as Markdown. A plain text editor shows you every <code>#</code> and <code>**</code>. Hancham shows headings as headings and tables as tables.</p></li>
+      <li><h3>Office files you only need to read</h3><p>No need to launch a big program to check a one-page form. Read it in Hancham, and if it needs a change, one button opens the original app.</p></li>
+      <li><h3>Windows all over the place</h3><p>Whatever the format, everything gathers as tabs in one window. On Mac and iPad you can split the view and see up to four side by side.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="read" id="read">
+  <div class="wrap two">
+    <div><h2>Easy on the eyes,<br>page after page</h2><p>One sheet of paper on a desk. Everything you don’t need for reading has been cleared away.</p>
+    <ul class="list"><li><b>Paper width</b>Pick the most comfortable of four widths.</li><li><b>Fonts</b>Choose serif or sans-serif separately for headings and body.</li><li><b>Contents and pages</b>Keep the outline of a long document open beside it and jump around.</li><li><b>Math, diagrams, code</b>Formulas and flowcharts are drawn for you. Click a picture to see it large.</li><li><b>Dark mode</b>The paper goes dark too.</li></ul></div>
+    <figure class="shot" data-shot="mac-dark" data-alt="Hancham on Mac in dark mode"></figure>
+  </div>
+</section>
+
+<section class="edit" id="edit">
+  <div class="wrap">
+    <h2>Spot it, fix it</h2>
+    <p class="sub">See a typo? Press <kbd>⌘</kbd> <kbd>/</kbd>. Edit on the left and the paper on the right follows along. Press it again to go back to reading.</p>
+    <figure class="shot" data-shot="mac-split" data-alt="Editing the source on the left with the result on the right"></figure>
+    <div class="cols"><p><b>Only what you changed changes</b>Encoding and line endings are saved exactly as they were. In shared documents, only the lines you edited differ.</p><p><b>A blank sheet, right away</b>New documents open without asking for a name. Close without saving and it’s still there next time.</p><p><b>Edited somewhere else?</b>When a file changes, Hancham reloads it. If you were in the middle of editing, it asks which version to keep.</p></div>
+    <button class="btn" type="button" id="tryEdit">Try editing in the window above</button>
+  </div>
+</section>
+
+<section class="files" id="files">
+  <div class="wrap">
+    <h2>What it opens</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Document<th>Extensions<th>View<th>Edit</thead>
+      <tbody>
+      <tr><th>Markdown<td>.md .markdown<td>○<td>○
+      <tr><th>Text<td>.txt<td>○<td>○
+      <tr><th>Data<td>.json .xml .yaml<td>○<td>○
+      <tr><th>PDF<td>.pdf<td>○<td>—
+      <tr><th>Hangul<td>.hwp .hwpx<td>○<td>In original app
+      <tr><th>Word<td>.docx .docm<td>○<td>In original app
+      <tr><th>Excel<td>.xlsx .xlsm<td>○<td>In original app
+      <tr><th>PowerPoint<td>.pptx .pptm<td>○<td>In original app
+      <tr><th>HTML<td>.html .htm .xhtml<td>○<td>In original app
+    </table></div>
+    <div class="pair"><figure class="shot" data-shot="mac-hwpx" data-alt="Hancham showing a Hangul form"></figure><figure class="shot" data-shot="mac-xlsx" data-alt="Hancham filtering an Excel sheet"></figure></div>
+    <details><summary>Good to know</summary><ul>
+      <li>The older .doc, .xls and .ppt formats and password-protected Hangul documents don’t open.</li>
+      <li>Hancom fonts aren’t included. If your device has them they’re used; if not, a similar font stands in.</li>
+      <li>Equations, some charts and Word comments in Office documents aren’t shown. There are no PowerPoint transitions or presenter view.</li>
+      <li>Macros never run. Hancham tells you the document contains them and shows only the contents.</li>
+      <li>HTML opens with the internet blocked. You can allow it for a single document if you need to.</li></ul></details>
+  </div>
+</section>
+
+<section class="devices" id="devices">
+  <div class="wrap">
+    <h2>On your desk, in your hand</h2>
+    <p class="sub">Real screens from the app, shown in Korean. On Mac, double-click a file; on iPhone and iPad, open it from the Files app or the share button.</p>
+    <div class="trio"><figure class="shot pad" data-shot="mac-panes" data-alt="Hancham on Mac with a Markdown file and a Hangul document side by side"></figure><figure class="shot pad half" data-shot="ipad-toc" data-alt="Reading with the outline open on iPad"></figure><figure class="shot pad half" data-shot="ipad-split" data-alt="Editing on iPad with source and preview side by side"></figure><figure class="shot phone" data-shot="iphone-md" data-alt="Reading Markdown on iPhone"></figure><figure class="shot phone" data-shot="iphone-hwpx" data-alt="Reading a Hangul document on iPhone"></figure><figure class="shot phone" data-shot="iphone-edit" data-alt="Editing on iPhone"></figure><figure class="shot phone" data-shot="iphone-home" data-alt="iPhone home screen of the app with recent files"></figure></div>
+  </div>
+</section>
+
+<section class="name">
+  <div class="wrap">
+    <div class="icons"><img src="../img/icon-Spotted.png" alt="Spotted Korean Shorthair"><img src="../img/icon-RussianBlue.png" alt="Russian Blue"><img src="../img/icon-Calico.png" alt="Calico"></div>
+    <blockquote>Spread out some paper and a cat will climb on<br>and sleep for a good long while.<br>In Korean, that long while is <i>hancham</i>.<br>May you read as comfortably, for as long.</blockquote>
+    <p>Choose which of three cats sleeps on your tabs. The app icon changes to match, and you can turn the cat off.</p>
+  </div>
+</section>
+
+<section class="safe">
+  <div class="wrap two"><h2>Your documents<br>never leave<br>your device</h2><div><p>No accounts, no sign-in, no ads. Even I can’t tell which documents you opened. Everything opens on your device.</p><p>The internet is used for just two things: when the Mac app checks for a new version, and when you allow it for an HTML document. You can turn off update checks in Settings.</p><p><a href="privacy/">Privacy Policy</a></p></div></div>
+</section>
+
+<section class="get" id="get">
+  <div class="wrap">
+    <h2>Download</h2>
+    <div class="ways">
+      <article><h3>This website</h3><p class="price">Free</p><p>For Mac. Every feature is included, and the app tells you when there’s a new version.</p><a class="btn" data-dl href="https://github.com/putchamoe/hannun-releases/releases/latest">Download .dmg</a></article>
+      <article><h3>App Store</h3><p class="price">Paid · Coming soon</p><p>Buy once for Mac, iPad and iPhone, with Family Sharing. The Mac features are the same as the website version.</p><span class="btn off">In the works</span></article>
+    </div>
+    <p class="fine"><span>macOS 26, iOS 26, iPadOS 26 or later</span><span>Mac with Apple silicon (M1 or later)</span><span>한국어 · English · 日本語 · 简体中文</span></p>
+    <div class="faq">
+      <details><summary>I was using Hannun. Is Hancham a different app?</summary><p>It’s the same app, with a new name, a new look and more kinds of documents. Update Hannun and it becomes Hancham; your settings and open documents stay as they were.</p></details>
+      <details><summary>How do I make double-click open Hancham?</summary><p>Go to Settings › General › Default App and choose for each format. You can open only Markdown in Hancham and leave PDF as it was. HTML is the one you set in Finder: click “How to Set…” in the same place for the steps.</p></details>
+      <details><summary>Does it work offline?</summary><p>Yes. Math, flowcharts and fonts are all built into the app.</p></details>
+      <details><summary>Pictures in my document don’t show up</summary><p>Allow access to the document’s folder once: click where the picture should be and the prompt opens. Pictures linked from the internet aren’t loaded.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><p><a href="help/">Help</a><a href="support/">Support</a><a href="privacy/">Privacy Policy</a></p><p>This product was developed with reference to the Hangul document file (.hwp) specification published by Hancom Inc.</p><p>© 2026 <a href="https://putchamoe.com/">Putchamoe</a></p></div></footer>
+<script type="module" src="../page.js"></script>
+</body>
+</html>
